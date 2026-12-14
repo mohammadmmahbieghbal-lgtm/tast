@@ -107,8 +107,6 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
  <section id="admin" class="ad" hidden>
   <h2 class="disp">پنل مدیریت</h2>
   <p class="note" id="draftNote"></p>
-  <div class="f"><input id="cloudPass" type="password" autocomplete="current-password" placeholder="رمز ذخیره‌سازی ابری (رمز Apps Script)"><button id="cloudConnect">اتصال و ذخیره در فضای ابری</button></div>
-  <p class="note" id="cloudStatus">برای همگام‌سازی، رمز Apps Script را وارد کن. رمز در فایل سایت ذخیره نمی‌شود.</p>
   <div class="mf"><label for="home">میزبان</label><label for="hg">گل میزبان</label><select id="home"></select><input id="hg" type="number" min="0" inputmode="numeric" placeholder="۰"><label for="away">مهمان</label><label for="ag">گل مهمان</label><select id="away"></select><input id="ag" type="number" min="0" inputmode="numeric" placeholder="۰"></div>
   <div class="f"><button id="addM">ثبت نتیجه</button><button class="g" id="endS">پایان دوره و ثبت قهرمان</button></div>
   <div class="f"><input id="pname" placeholder="اسم بازیکن جدید"><button id="addP">اضافه کردن بازیکن</button></div>
@@ -129,7 +127,6 @@ const FALLBACK = {
   current: {t:"دوره ۲", matches:[]}
 };
 const DRAFT_KEY = "league-draft-v2";
-const API_URL = "https://script.google.com/macros/s/AKfycbxH5diVpSHeYrA6aiMhuTkCPTVcnoNxzJnOPhgGQG5qyqK7dhBqNxGlfk59UK0RqPJcFQ/exec";
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 const toFa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -138,7 +135,7 @@ const cups = n => '<svg class="ic"><use href="#cup"/></svg>'.repeat(Math.min(n, 
 const signed = n => n > 0 ? "+" + toFa(n) : n < 0 ? "−" + toFa(-n) : toFa(0);
 
 let data = clone(window.DATA || FALLBACK);
-let hasDraft = false, pending = null, cloudPassword = "", cloudQueue = Promise.resolve();
+let hasDraft = false, pending = null;
 try {
   const saved = localStorage.getItem(DRAFT_KEY);
   if (saved) { data = JSON.parse(saved); hasDraft = true; }
@@ -146,56 +143,10 @@ try {
 if (!data.current) data.current = {t: "دوره " + toFa(data.seasons.length + 1), matches: []};
 if (data.current.t === "دوره ۴") data.current.t = "دوره ۲";
 
-function validCloudData(d) {
-  return d && Array.isArray(d.players) && Array.isArray(d.seasons) && d.current && Array.isArray(d.current.matches);
-}
-
-// خواندن اطلاعات با JSONP تا محدودیت CORS مرورگر مانع دریافت داده نشود.
-function loadCloud() {
-  return new Promise((resolve, reject) => {
-    const callback = "__leagueCloud_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-    const script = document.createElement("script");
-    const timer = setTimeout(() => finish(new Error("مهلت دریافت اطلاعات تمام شد")), 15000);
-    function finish(err, result) {
-      clearTimeout(timer);
-      try { delete window[callback]; } catch (e) { window[callback] = undefined; }
-      script.remove();
-      if (err) reject(err); else resolve(result);
-    }
-    window[callback] = result => finish(null, result);
-    script.onerror = () => finish(new Error("دریافت اطلاعات از Google Apps Script ناموفق بود"));
-    script.src = API_URL + "?callback=" + encodeURIComponent(callback) + "&v=" + Date.now();
-    document.head.appendChild(script);
-  });
-}
-
-function sendCloud(snapshot, password) {
-  // text/plain همراه no-cors از ارسال preflight جلوگیری می‌کند؛ پاسخ قابل‌خواندن نیست.
-  return fetch(API_URL, {
-    method: "POST", mode: "no-cors",
-    headers: {"Content-Type": "text/plain;charset=UTF-8"},
-    body: JSON.stringify({password, action: "save", data: snapshot})
-  });
-}
-
-function saveCloudNow() {
-  if (!cloudPassword) {
-    $("cloudStatus").textContent = "تغییرات روی همین گوشی ذخیره شد. برای ذخیره ابری، رمز Apps Script را وارد کن.";
-    return;
-  }
-  const snapshot = clone(data), password = cloudPassword;
-  cloudQueue = cloudQueue.then(() => sendCloud(snapshot, password)).then(() => {
-    $("cloudStatus").textContent = "درخواست ذخیره ابری ارسال شد. برای اطمینان، صفحه را تازه‌سازی کن.";
-  }).catch(() => {
-    $("cloudStatus").textContent = "ارسال به فضای ابری ناموفق بود؛ اتصال اینترنت و رمز را بررسی کن.";
-  });
-}
-
 function saveDraft() {
   hasDraft = true;
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
   render();
-  saveCloudNow();
 }
 
 // جدول لیگ از روی نتیجه‌ها ساخته می‌شود: برد ۳، مساوی ۱، باخت ۰
@@ -343,16 +294,6 @@ $("pub").onclick = () => {
   $("out").focus(); $("out").select();
 };
 
-$("cloudConnect").onclick = () => {
-  const pass = $("cloudPass").value;
-  if (!pass) {
-    $("cloudStatus").textContent = "اول رمز ذخیره‌سازی را وارد کن.";
-    return;
-  }
-  cloudPassword = pass;
-  $("cloudStatus").textContent = "در حال ارسال اطلاعات فعلی به فضای ابری…";
-  saveCloudNow();
-};
 
 // پنج بار زدن پشت‌سرهم روی عنوان پنل را باز می‌کند
 let taps = 0, tapTimer;
@@ -369,20 +310,6 @@ $("logo").onclick = () => {
 if (location.hash === "#admin") openAdmin();
 render();
 
-// در شروع، اگر داده معتبر در Google Drive وجود داشته باشد، همان نمایش داده می‌شود.
-loadCloud().then(remote => {
-  if (validCloudData(remote)) {
-    data = remote;
-    hasDraft = false;
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
-    render();
-    $("cloudStatus").textContent = "اطلاعات لیگ از فضای ابری بارگذاری شد.";
-  } else {
-    $("cloudStatus").textContent = "فضای ابری هنوز اطلاعات لیگ ندارد؛ پس از اتصال مدیر، اطلاعات فعلی ذخیره می‌شود.";
-  }
-}).catch(() => {
-  $("cloudStatus").textContent = "اتصال ابری هنوز برقرار نشد. کد doGet در Apps Script باید نسخه JSONP داشته باشد.";
-});
 </script>
 </body>
 </html>
