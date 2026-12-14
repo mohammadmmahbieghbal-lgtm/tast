@@ -15,7 +15,7 @@ window.DATA = {
     }
   ],
   "current": {
-    "t": "دوره ۴",
+    "t": "دوره ۲",
     "matches": []
   }
 };
