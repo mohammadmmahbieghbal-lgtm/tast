@@ -106,6 +106,13 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 
  <section id="admin" class="ad" hidden>
   <h2 class="disp">پنل مدیریت</h2>
+  <p class="note" id="cloudStatus">در حال بررسی اتصال فضای ابری…</p>
+  <div class="f" id="authBox">
+   <input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر">
+   <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور">
+   <button id="adminLogin">ورود مدیر</button>
+   <button class="g" id="adminLogout" hidden>خروج</button>
+  </div>
   <p class="note" id="draftNote"></p>
   <div class="mf"><label for="home">میزبان</label><label for="hg">گل میزبان</label><select id="home"></select><input id="hg" type="number" min="0" inputmode="numeric" placeholder="۰"><label for="away">مهمان</label><label for="ag">گل مهمان</label><select id="away"></select><input id="ag" type="number" min="0" inputmode="numeric" placeholder="۰"></div>
   <div class="f"><button id="addM">ثبت نتیجه</button><button class="g" id="endS">پایان دوره و ثبت قهرمان</button></div>
@@ -118,6 +125,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
  <footer id="foot"></footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data.js"></script>
 <script>
 const FALLBACK = {
@@ -127,6 +135,10 @@ const FALLBACK = {
   current: {t:"دوره ۲", matches:[]}
 };
 const DRAFT_KEY = "league-draft-v2";
+const SUPABASE_URL = "https://fiyksivegzvkisgqrrsw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BtRm2FDtxXNUYbvHcQdg-g_WKl5CI3g";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let cloudReady = false, adminSession = null, isAdmin = false;
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 const toFa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -143,10 +155,21 @@ try {
 if (!data.current) data.current = {t: "دوره " + toFa(data.seasons.length + 1), matches: []};
 if (data.current.t === "دوره ۴") data.current.t = "دوره ۲";
 
-function saveDraft() {
+async function saveDraft() {
   hasDraft = true;
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
   render();
+  if (!isAdmin || !adminSession) {
+    $("cloudStatus").textContent = "ذخیره فقط روی همین گوشی انجام شد؛ برای ذخیره ابری ابتدا وارد حساب مدیر شو.";
+    return;
+  }
+  $("cloudStatus").textContent = "در حال ذخیره در فضای ابری…";
+  const { error } = await sb.from("league_state").update({
+    data: data, updated_at: new Date().toISOString()
+  }).eq("id", 1);
+  $("cloudStatus").textContent = error
+    ? "ذخیره ابری ناموفق بود: " + error.message
+    : "اطلاعات لیگ با موفقیت در فضای ابری ذخیره شد.";
 }
 
 // جدول لیگ از روی نتیجه‌ها ساخته می‌شود: برد ۳، مساوی ۱، باخت ۰
@@ -295,6 +318,63 @@ $("pub").onclick = () => {
 };
 
 
+// ورود مدیر و بررسی دسترسی از جدول admin_users
+async function refreshAdmin(session) {
+  adminSession = session || null;
+  isAdmin = false;
+  if (adminSession) {
+    const { data: row, error } = await sb.from("admin_users")
+      .select("user_id").eq("user_id", adminSession.user.id).maybeSingle();
+    isAdmin = !!row && !error;
+  }
+  $("adminLogout").hidden = !adminSession;
+  $("adminLogin").hidden = !!adminSession;
+  $("adminEmail").hidden = !!adminSession;
+  $("adminPassword").hidden = !!adminSession;
+  $("cloudStatus").textContent = !adminSession
+    ? "بازدیدکننده: اطلاعات از فضای ابری خوانده می‌شود؛ برای ویرایش وارد حساب مدیر شو."
+    : isAdmin ? "ورود مدیر موفق بود؛ امکان ذخیره تغییرات در فضای ابری فعال است."
+    : "این حساب در فهرست مدیران نیست؛ امکان ذخیره ابری ندارد.";
+}
+$("adminLogin").onclick = async () => {
+  const email = $("adminEmail").value.trim(), password = $("adminPassword").value;
+  if (!email || !password) { $("cloudStatus").textContent = "ایمیل و رمز عبور را وارد کن."; return; }
+  $("cloudStatus").textContent = "در حال ورود…";
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { $("cloudStatus").textContent = "ورود ناموفق بود: " + error.message; return; }
+  await refreshAdmin(data.session);
+};
+$("adminLogout").onclick = async () => {
+  await sb.auth.signOut();
+  await refreshAdmin(null);
+};
+async function initializeCloud() {
+  try {
+    const { data: row, error } = await sb.from("league_state")
+      .select("data").eq("id", 1).maybeSingle();
+    if (error) throw error;
+    if (row && row.data) {
+      data = row.data;
+      hasDraft = false;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      if (!data.current) data.current = {t: "دوره " + toFa(data.seasons.length + 1), matches: []};
+      if (data.current.t === "دوره ۴") data.current.t = "دوره ۲";
+      cloudReady = true;
+      $("cloudStatus").textContent = "اطلاعات لیگ از فضای ابری بارگذاری شد.";
+    } else {
+      $("cloudStatus").textContent = "رکورد لیگ در فضای ابری پیدا نشد؛ فعلاً داده‌های محلی نمایش داده می‌شوند.";
+    }
+  } catch (e) {
+    $("cloudStatus").textContent = "اتصال به فضای ابری برقرار نشد: " + e.message;
+  }
+  const { data: sessionData } = await sb.auth.getSession();
+  await refreshAdmin(sessionData.session);
+  render();
+}
+sb.auth.onAuthStateChange((_event, session) => {
+  setTimeout(() => refreshAdmin(session), 0);
+});
+
 // پنج بار زدن پشت‌سرهم روی عنوان پنل را باز می‌کند
 let taps = 0, tapTimer;
 function openAdmin() {
@@ -308,7 +388,7 @@ $("logo").onclick = () => {
   if (++taps >= 5) { taps = 0; openAdmin(); }
 };
 if (location.hash === "#admin") openAdmin();
-render();
+initializeCloud();
 
 </script>
 </body>
