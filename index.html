@@ -318,7 +318,9 @@ $("addFixture").onclick = () => {
   const h=$("fixtureHome").value, a=$("fixtureAway").value;
   if(!h || !a || h===a) return;
   if(!data.current.fixtures) data.current.fixtures=[];
-  data.current.fixtures.push({h,a,date:""}); saveDraft();
+  data.current.fixtures.push({h,a,date:"",leg:"رفت"});
+  data.current.fixtures.push({h:a,a:h,date:"",leg:"برگشت"});
+  saveDraft();
 };
 $("makeSchedule").onclick = () => {
   if (data.players.length !== 4) { $("cloudStatus").textContent = "برای ساخت برنامه رفت‌وبرگشت باید دقیقاً ۴ بازیکن در لیگ باشند."; return; }
