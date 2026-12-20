@@ -119,7 +119,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
   <p class="note" id="draftNote"></p>
   <div class="mf"><label for="home">میزبان</label><label for="hg">گل میزبان</label><select id="home"></select><input id="hg" type="number" min="0" inputmode="numeric" placeholder="۰"><label for="away">مهمان</label><label for="ag">گل مهمان</label><select id="away"></select><input id="ag" type="number" min="0" inputmode="numeric" placeholder="۰"></div>
   <div class="f"><button id="addM">ثبت نتیجه</button><button class="g" id="endS">پایان دوره و ثبت قهرمان</button></div>
-  <h3>برنامه‌ریزی مسابقه</h3><div class="f"><select id="fixtureHome"></select><select id="fixtureAway"></select><input id="fixtureDate" type="date"><button id="addFixture">ثبت بازی آینده</button></div><div class="f"><button id="makeSchedule">ساخت برنامه کامل رفت‌وبرگشت</button></div><p class="note">با این گزینه همه بازیکنان با یکدیگر بازی می‌کنند و هر مسابقه یک بار رفت و یک بار برگشت دارد.</p>
+  <h3>برنامه‌ریزی مسابقه</h3><div class="f"><select id="fixtureHome"></select><select id="fixtureAway"></select><button id="addFixture">ثبت بازی آینده</button></div><div class="f"><button id="makeSchedule">ساخت برنامه کامل رفت‌وبرگشت</button></div><p class="note">با این گزینه همه بازیکنان با یکدیگر بازی می‌کنند و هر مسابقه یک بار رفت و یک بار برگشت دارد.</p>
   <div class="f"><input id="pname" placeholder="اسم بازیکن جدید"><button id="addP">اضافه کردن بازیکن</button></div>
   <div class="f" id="plist"></div>
   <div class="f"><button class="g" id="reset">پاک کردن تغییرات این گوشی</button><button id="pub">گرفتن کد برای انتشار</button></div>
@@ -315,10 +315,10 @@ $("addP").onclick = () => {
   saveDraft();
 };
 $("addFixture").onclick = () => {
-  const h=$("fixtureHome").value, a=$("fixtureAway").value, date=$("fixtureDate").value;
-  if(!h || !a || h===a || !date) return;
+  const h=$("fixtureHome").value, a=$("fixtureAway").value;
+  if(!h || !a || h===a) return;
   if(!data.current.fixtures) data.current.fixtures=[];
-  data.current.fixtures.push({h,a,date}); $("fixtureDate").value=""; saveDraft();
+  data.current.fixtures.push({h,a,date:""}); saveDraft();
 };
 $("makeSchedule").onclick = () => {
   if (data.players.length !== 4) { $("cloudStatus").textContent = "برای ساخت برنامه رفت‌وبرگشت باید دقیقاً ۴ بازیکن در لیگ باشند."; return; }
