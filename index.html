@@ -198,6 +198,7 @@ footer{border-color:rgba(145,162,189,.2);text-align:center;padding:20px 10px}
 
 
 /* --- جزئیات مسابقه‌ای و انیمیشن‌های ظریف --- */
+.champ{margin:0 0 18px;padding:15px 18px;border:1px solid rgba(255,209,102,.35);border-radius:16px;background:rgba(255,209,102,.07)}
 @keyframes sectionEnter{
   from{opacity:0;transform:translateY(12px)}
   to{opacity:1;transform:translateY(0)}
@@ -261,9 +262,8 @@ section:not(.view-hidden){animation:sectionEnter .38s ease both}
  <header>
   <h1 class="disp" id="logo"></h1>
   <p id="subtitle"></p>
-  <div class="champ" id="champ"></div>
  </header>
- <section id="table"><h2 class="disp" id="tableTitle">جدول لیگ</h2><div class="podium" id="pod"></div>
+ <section id="table"><h2 class="disp" id="tableTitle">جدول لیگ</h2><div class="champ" id="champ"></div><div class="podium" id="pod"></div>
   <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>بازیکن</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody></tbody></table></div></section>
  <section id="results"><h2 class="disp">نتایج بازی‌ها</h2><ul class="tl" id="res"></ul></section>
  <section id="honors"><h2 class="disp">افتخارات</h2><ol class="rows" id="rows"></ol></section>
