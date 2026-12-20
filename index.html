@@ -97,6 +97,105 @@ textarea{width:100%;height:160px;direction:ltr;font:12px monospace}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 @media (max-width:520px){.podium{gap:4px}.st{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
+
+/* --- طراحی تازه: استادیوم شبانه --- */
+:root{
+  color-scheme:dark;
+  --bg:#070b16;--panel:#101a2d;--line:#263750;--ink:#f3f7ff;
+  --mute:#91a2bd;--gold:#ffd166;--silver:#c4d2e5;--bronze:#d99a67;
+  --accent:#b8f34a;--on:#10170a;
+}
+body{
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(184,243,74,.10),transparent 34rem),
+    radial-gradient(ellipse at 8% 35%,rgba(39,126,170,.10),transparent 30rem),
+    var(--bg);
+  background-attachment:fixed;
+}
+.topbar{
+  background:rgba(7,11,22,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(145,162,189,.16);
+}
+.brand-mini{letter-spacing:-.5px}
+.menu-toggle{background:#111d30;border-color:#31445f;transition:.2s}
+.menu-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+.site-menu{background:#0c1526;border-left-color:#2a3c55}
+.site-menu a{transition:background .18s,color .18s,transform .18s}
+.site-menu a:hover{transform:translateX(-3px)}
+header{
+  position:relative;overflow:hidden;margin-top:22px;padding:32px 26px 26px;
+  border:1px solid rgba(184,243,74,.23);border-radius:24px;
+  background:linear-gradient(125deg,rgba(24,42,58,.97),rgba(12,23,39,.94) 60%,rgba(25,42,37,.88));
+  box-shadow:0 22px 65px rgba(0,0,0,.24);
+}
+header:after{
+  content:"";position:absolute;left:-38px;top:-70px;width:230px;height:230px;
+  border:1px solid rgba(184,243,74,.18);border-radius:50%;
+  box-shadow:0 0 0 24px rgba(184,243,74,.025),0 0 0 50px rgba(184,243,74,.02);
+  pointer-events:none;
+}
+h1{font-size:clamp(3rem,12vw,5.2rem);letter-spacing:-1px;text-shadow:0 8px 35px #0007}
+h1:after{height:6px;width:108px;border-radius:6px;background:linear-gradient(90deg,var(--accent),transparent)}
+header p{font-size:.98rem;position:relative;z-index:1}
+.champ{
+  position:relative;z-index:1;margin-top:26px;padding:15px 18px;
+  border:1px solid rgba(255,209,102,.25);border-radius:16px;
+  background:rgba(255,209,102,.07);
+}
+.champ .ic{color:var(--gold)}
+.champ b{font-size:1.55rem}
+section{
+  margin-top:24px;padding:24px 20px 22px;border:1px solid rgba(145,162,189,.16);
+  border-radius:20px;background:linear-gradient(145deg,rgba(16,26,45,.96),rgba(11,20,35,.96));
+  box-shadow:0 16px 42px rgba(0,0,0,.16);
+}
+section h2{display:flex;align-items:center;gap:10px;font-size:1.55rem;margin-bottom:18px}
+section h2:before{content:"";width:5px;height:25px;border-radius:5px;background:var(--accent);box-shadow:0 0 16px rgba(184,243,74,.35)}
+.podium{gap:10px}
+.pc{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.07);
+  border-top:4px solid var(--c);border-radius:15px 15px 4px 4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  clip-path:none;box-shadow:0 12px 28px #0003;
+}
+.r1{background:linear-gradient(180deg,rgba(255,209,102,.15),rgba(255,255,255,.02))}
+.pc .num{font-size:clamp(3.1rem,13vw,4.7rem);text-shadow:0 0 28px color-mix(in srgb,var(--c) 24%,transparent)}
+.pc .who{margin-top:5px}
+.scroll{border:1px solid rgba(145,162,189,.14);border-radius:14px}
+table{border-collapse:separate;border-spacing:0;overflow:hidden}
+thead{background:#17253b}
+th{padding:12px 7px;border-bottom:1px solid #30445f}
+td{padding:12px 7px}
+tbody tr{background:rgba(255,255,255,.012)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+tbody tr:nth-child(-n+3) td:first-child{box-shadow:inset -3px 0 var(--accent)}
+.row{padding:13px 2px;border-bottom-color:rgba(145,162,189,.16)}
+.row .n{font-size:1.55rem;color:var(--accent)}
+.bar{height:5px;border-radius:8px;overflow:hidden}
+.bar i{border-radius:8px;background:linear-gradient(90deg,#5fba46,var(--accent))}
+.tl li{padding:12px 4px;border-bottom-color:rgba(145,162,189,.17)}
+.sc .g{border:1px solid rgba(184,243,74,.15);border-radius:10px;background:#17283a;color:var(--accent)}
+.st{padding:12px 14px;margin:4px 0 14px;border:1px solid rgba(145,162,189,.16);border-inline-start:3px solid var(--accent);border-radius:12px;background:rgba(255,255,255,.025)}
+.st .v{font-size:2.15rem;color:var(--accent)}
+button{border-radius:10px;transition:transform .16s,filter .16s,background .16s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.g{background:rgba(184,243,74,.06);border-color:rgba(184,243,74,.55);color:var(--accent)}
+input,select,textarea{border-radius:10px;background:#0b1424;border-color:#31445f}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+#admin{background:#101a2d;border-radius:18px}
+footer{border-color:rgba(145,162,189,.2);text-align:center;padding:20px 10px}
+@media(max-width:520px){
+  .wrap{padding-inline:13px}
+  header{margin-top:14px;padding:27px 19px 22px;border-radius:19px}
+  section{padding:20px 14px 18px;border-radius:17px}
+  section h2{font-size:1.4rem}
+  .podium{gap:6px}
+  .r1{min-height:190px}.r2{min-height:150px}.r3{min-height:125px}
+  .pc{padding:12px 4px}
+  th,td{padding:10px 5px;font-size:.82rem}
+}
+
 </style>
 </head>
 <body>
