@@ -196,6 +196,63 @@ footer{border-color:rgba(145,162,189,.2);text-align:center;padding:20px 10px}
   th,td{padding:10px 5px;font-size:.82rem}
 }
 
+
+/* --- جزئیات مسابقه‌ای و انیمیشن‌های ظریف --- */
+@keyframes sectionEnter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes championGlow{
+  0%,100%{box-shadow:0 0 0 rgba(255,209,102,0)}
+  50%{box-shadow:0 0 28px rgba(255,209,102,.17)}
+}
+@keyframes podiumRise{
+  from{opacity:.45;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+section:not(.view-hidden){animation:sectionEnter .38s ease both}
+.champ{
+  animation:championGlow 3.8s ease-in-out infinite;
+  border-color:rgba(255,209,102,.35);
+}
+.champ:before{
+  content:"صدرنشین فعلی";display:inline-flex;align-items:center;
+  margin-inline-start:auto;padding:4px 10px;border-radius:30px;
+  background:rgba(255,209,102,.13);color:var(--gold);
+  font-size:.72rem;font-weight:800;white-space:nowrap;
+}
+.podium .pc{animation:podiumRise .55s ease both}
+.podium .pc:nth-child(1){animation-delay:.08s}
+.podium .pc:nth-child(2){animation-delay:.16s}
+.podium .pc:nth-child(3){animation-delay:.24s}
+.podium .r1{outline:1px solid rgba(255,209,102,.25);outline-offset:3px}
+.podium .r1:after{
+  content:"قهرمان جدول";position:absolute;top:10px;left:8px;
+  padding:3px 8px;border-radius:20px;background:rgba(255,209,102,.14);
+  color:var(--gold);font-size:.65rem;font-weight:800;
+}
+#res{display:grid;gap:10px}
+#res>li{
+  position:relative;display:block;padding:13px 14px;
+  border:1px solid rgba(145,162,189,.16);border-radius:14px;
+  background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:border-color .2s,transform .2s;
+}
+#res>li:hover{border-color:rgba(184,243,74,.4);transform:translateY(-2px)}
+#res .sc{min-height:38px}
+#res .sc .g{min-width:76px;text-align:center;font-size:1.35rem;font-weight:800}
+#res .sc b:first-child,#res .sc b:last-child{font-size:.98rem}
+#res .ctl{justify-content:flex-start}
+#res .ctl button{margin-top:8px}
+#powerRows .row:first-child{background:linear-gradient(90deg,rgba(184,243,74,.09),transparent);border-radius:10px;padding-inline:10px}
+#powerRows .row:first-child .n{color:var(--gold)}
+#scorers .row:first-child{background:linear-gradient(90deg,rgba(255,209,102,.10),transparent);border-radius:10px;padding-inline:10px}
+#scorers .row:first-child .n{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){
+  section:not(.view-hidden),.podium .pc,.champ{animation:none!important}
+  #res>li,button{transition:none}
+}
+
 </style>
 </head>
 <body>
