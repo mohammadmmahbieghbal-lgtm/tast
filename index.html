@@ -90,7 +90,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v5M9 18h6M8 21h8"/></symbol></svg>
-<nav><a href="#top">خانه</a><a href="#table">جدول</a><a href="#results">نتایج</a><a href="#honors">افتخارات</a><a href="#history">تاریخچه</a><a href="#stats">آمار</a></nav>
+<nav><a href="#top">خانه</a><a href="#table">جدول</a><a href="#results">نتایج</a><a href="#honors">افتخارات</a><a href="#history">تاریخچه</a><a href="#stats">آمار</a><a href="#power">قدرت</a><a href="#calendar">تقویم</a><a href="#records">رکوردها</a></nav>
 <div class="wrap" id="top">
  <header>
   <h1 class="disp" id="logo"></h1>
@@ -103,6 +103,9 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
  <section id="honors"><h2 class="disp">افتخارات</h2><ol class="rows" id="rows"></ol></section>
  <section id="history"><h2 class="disp">قهرمان‌های دوره‌های قبل</h2><ul class="tl" id="tl"></ul></section>
  <section id="stats"><h2 class="disp">آمار دوره</h2><div class="stats" id="st"></div></section>
+ <section id="power"><h2 class="disp">رنکینگ قدرت بازیکنان</h2><p class="note">بر اساس امتیاز عملکرد در پنج بازی آخر هر بازیکن</p><ol class="rows" id="powerRows"></ol></section>
+ <section id="calendar"><h2 class="disp">تقویم مسابقات</h2><ul class="tl" id="fixtures"></ul></section>
+ <section id="records"><h2 class="disp">رکوردهای تاریخی</h2><div class="stats" id="recordsStats"></div></section>
 
  <section id="admin" class="ad" hidden>
   <h2 class="disp">پنل مدیریت</h2>
@@ -116,6 +119,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
   <p class="note" id="draftNote"></p>
   <div class="mf"><label for="home">میزبان</label><label for="hg">گل میزبان</label><select id="home"></select><input id="hg" type="number" min="0" inputmode="numeric" placeholder="۰"><label for="away">مهمان</label><label for="ag">گل مهمان</label><select id="away"></select><input id="ag" type="number" min="0" inputmode="numeric" placeholder="۰"></div>
   <div class="f"><button id="addM">ثبت نتیجه</button><button class="g" id="endS">پایان دوره و ثبت قهرمان</button></div>
+  <h3>برنامه‌ریزی مسابقه</h3><div class="f"><select id="fixtureHome"></select><select id="fixtureAway"></select><input id="fixtureDate" type="date"><button id="addFixture">ثبت بازی آینده</button></div>
   <div class="f"><input id="pname" placeholder="اسم بازیکن جدید"><button id="addP">اضافه کردن بازیکن</button></div>
   <div class="f" id="plist"></div>
   <div class="f"><button class="g" id="reset">پاک کردن تغییرات این گوشی</button><button id="pub">گرفتن کد برای انتشار</button></div>
@@ -243,6 +247,37 @@ function render() {
     [big && big.hg !== big.ag ? toFa(big.hg) + " − " + toFa(big.ag) : "-", big && big.hg !== big.ag ? "بزرگ‌ترین برد (" + esc(big.hg > big.ag ? big.h : big.a) + ")" : "بزرگ‌ترین برد"]
   ];
   $("st").innerHTML = facts.map(f => `<div class="st"><div class="v disp">${f[0]}</div><div class="k">${f[1]}</div></div>`).join("");
+  const recentScores = {};
+  data.players.forEach(p => recentScores[p] = []);
+  ms.forEach(m => {
+    if (!recentScores[m.h] || !recentScores[m.a]) return;
+    const hs = m.hg > m.ag ? 3 : m.hg === m.ag ? 1 : 0;
+    const as = m.ag > m.hg ? 3 : m.hg === m.ag ? 1 : 0;
+    recentScores[m.h].push(hs); recentScores[m.a].push(as);
+  });
+  const power = Object.entries(recentScores).map(([name, scores]) => ({name, score:scores.slice(-5).reduce((a,b)=>a+b,0), played:scores.length})).sort((a,b)=>b.score-a.score || b.played-a.played);
+  $("powerRows").innerHTML = power.map((p,i)=>'<li class="row"><span class="rk">'+toFa(i+1)+'</span><b>'+esc(p.name)+'</b><span class="n disp">'+toFa(p.score)+'</span></li>').join("") || "<li>هنوز آماری ثبت نشده</li>";
+  const fixtures = data.current.fixtures || [];
+  $("fixtures").innerHTML = fixtures.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map((m,i)=>'<li><b>'+esc(m.h)+' - '+esc(m.a)+'</b><span>'+esc(m.date)+'</span><span class="ad ctl"><button class="g" data-fixture-del="'+i+'">حذف</button></span></li>').join("") || "<li>بازی آینده‌ای برنامه‌ریزی نشده</li>";
+  const allMatches = data.seasons.flatMap(s=>s.matches || []).concat(ms);
+  let bestMargin = null, highest = null;
+  allMatches.forEach(m=>{
+    if (!bestMargin || Math.abs(m.hg-m.ag)>Math.abs(bestMargin.hg-bestMargin.ag)) bestMargin=m;
+    if (!highest || m.hg+m.ag>highest.hg+highest.ag) highest=m;
+  });
+  let longest = 0;
+  data.players.forEach(p=>{
+    let streak=0;
+    allMatches.forEach(m=>{
+      if(m.h!==p && m.a!==p) return;
+      const win=(m.h===p && m.hg>m.ag)||(m.a===p && m.ag>m.hg);
+      streak=win?streak+1:0; longest=Math.max(longest,streak);
+    });
+  });
+  const recordFacts = [[highest?toFa(highest.hg+highest.ag):"-","پرگل‌ترین بازی"],[bestMargin?toFa(Math.abs(bestMargin.hg-bestMargin.ag)):"-","بزرگ‌ترین اختلاف گل"],[toFa(longest),"بیشترین برد متوالی (تعداد)"]];
+  $("recordsStats").innerHTML=recordFacts.map(x=>'<div class="st"><div class="v disp">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>').join("");
+  const fopts = data.players.map(p=>'<option>'+esc(p)+'</option>').join("");
+  $("fixtureHome").innerHTML=fopts; $("fixtureAway").innerHTML=fopts;
   $("foot").textContent = `${toFa(data.seasons.length)} دوره تمام شده و ${toFa(data.players.length)} نفر در لیگ هستند. ساخته‌شده برای بچه‌های محل.`;
 
   const opts = data.players.map(p => `<option>${esc(p)}</option>`).join("");
@@ -278,6 +313,16 @@ $("addP").onclick = () => {
   data.players.push(name);
   $("pname").value = "";
   saveDraft();
+};
+$("addFixture").onclick = () => {
+  const h=$("fixtureHome").value, a=$("fixtureAway").value, date=$("fixtureDate").value;
+  if(!h || !a || h===a || !date) return;
+  if(!data.current.fixtures) data.current.fixtures=[];
+  data.current.fixtures.push({h,a,date}); $("fixtureDate").value=""; saveDraft();
+};
+$("fixtures").onclick = e => {
+  const i=e.target.dataset.fixtureDel; if(i===undefined) return;
+  data.current.fixtures.splice(+i,1); saveDraft();
 };
 $("plist").onclick = e => {
   const name = e.target.dataset.rm;
