@@ -610,8 +610,11 @@ function render() {
 $("addM").onclick = () => {
   const h = $("home").value, a = $("away").value, hg = parseInt($("hg").value), ag = parseInt($("ag").value);
   if (!h || !a || h === a || isNaN(hg) || isNaN(ag) || hg < 0 || ag < 0) return;
+  const previousLeader=leagueTable()[0]?.name;
   data.current.matches.push({h, a, hg, ag});
   sendLeagueEvent("result",h+" "+hg+" - "+ag+" "+a);
+  const currentLeader=leagueTable()[0]?.name;
+  if(currentLeader && currentLeader!==previousLeader) sendLeagueEvent("leader","صدرنشین جدید لیگ: "+currentLeader);
   $("hg").value = $("ag").value = "";
   saveDraft();
 };
