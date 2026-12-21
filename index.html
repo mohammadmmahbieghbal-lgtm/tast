@@ -296,6 +296,33 @@ body.admin #admin.admin-dashboard{display:block}
  .admin-dashboard #authBox,.admin-dashboard #plist{margin-inline:12px}
  .admin-dashboard #out,.admin-dashboard #pubNote{margin-inline:12px;width:calc(100% - 24px)}
 }
+
+/* --- پروفایل اختصاصی بازیکنان؛ هماهنگ با تم استادیوم شبانه --- */
+#playerProfile .profile-picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#playerProfile .profile-picker button{background:#142438;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#playerProfile .profile-picker button.active{background:rgba(184,243,74,.12);border-color:var(--accent);color:var(--accent)}
+#playerProfile .profile-hero{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid rgba(184,243,74,.25);border-radius:18px;background:linear-gradient(125deg,#182b3d,#102033 65%,#18342e);margin-bottom:14px}
+#playerProfile .profile-avatar{width:66px;height:66px;flex:0 0 66px;border-radius:18px;display:grid;place-items:center;background:rgba(184,243,74,.12);border:1px solid rgba(184,243,74,.28);color:var(--accent);font-size:2rem}
+#playerProfile .profile-name{font-size:1.45rem;font-weight:800}
+#playerProfile .profile-sub{font-size:.82rem;color:var(--mute)}
+#playerProfile .profile-rank{margin-inline-start:auto;text-align:center;color:var(--gold);font-size:1.8rem;font-weight:800}
+#playerProfile .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#playerProfile .profile-stat{padding:14px;border:1px solid rgba(145,162,189,.16);border-radius:14px;background:linear-gradient(145deg,#142438,#101c2d)}
+#playerProfile .profile-stat b{display:block;color:var(--accent);font-size:1.8rem;line-height:1.35}
+#playerProfile .profile-stat span{font-size:.8rem;color:var(--mute)}
+#playerProfile .profile-panel{padding:15px;border:1px solid rgba(145,162,189,.16);border-radius:15px;background:rgba(16,26,45,.72);margin-top:12px}
+#playerProfile .profile-panel h3{margin:0 0 12px;font-size:1rem}
+#playerProfile .form-strip{display:flex;gap:7px}
+#playerProfile .form-chip{flex:1;text-align:center;padding:8px 3px;border-radius:9px;font-weight:800;background:#254c36;color:#b8f3a0}
+#playerProfile .form-chip.draw{background:#51462a;color:#ffe09a}
+#playerProfile .form-chip.loss{background:#512f36;color:#ffabb5}
+#playerProfile .profile-honors{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(145,162,189,.14)}
+#playerProfile .profile-honors:last-child{border:0}
+#playerProfile .profile-honors strong{color:var(--gold);font-size:1.2rem}
+#playerProfile .player-link{padding:0;border:0;background:none;color:var(--accent);box-shadow:none;text-align:start;font-weight:800}
+#playerProfile .player-link:hover{text-decoration:underline;transform:none}
+@media(max-width:520px){#playerProfile .profile-hero{padding:14px}#playerProfile .profile-grid{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -303,7 +330,7 @@ body.admin #admin.admin-dashboard{display:block}
 <div class="topbar"><a class="brand-mini disp" href="#top">لیگ محله</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button></div>
 <div class="menu-shade" id="menuShade"></div><nav class="site-menu" id="siteMenu" aria-label="منوی اصلی">
 <div class="menu-head"><b class="disp">منوی لیگ</b><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
-<a href="#table">🏆 جدول لیگ</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a>
+<a href="#table">🏆 جدول لیگ</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a>
 </nav>
 <div class="wrap" id="top">
  <header>
@@ -312,6 +339,7 @@ body.admin #admin.admin-dashboard{display:block}
  </header>
  <section id="table"><h2 class="disp" id="tableTitle">جدول لیگ</h2><div class="champ" id="champ"></div><div class="podium" id="pod"></div>
   <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>بازیکن</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody></tbody></table></div></section>
+ <section id="playerProfile"><h2 class="disp">پروفایل اختصاصی بازیکنان</h2><p class="note">برای دیدن کارنامه، فرم اخیر و افتخارات هر بازیکن، نامش را انتخاب کن.</p><div class="profile-picker" id="profilePicker"></div><div id="profileDetails"></div></section>
  <section id="results"><h2 class="disp">نتایج بازی‌ها</h2><ul class="tl" id="res"></ul></section>
  <section id="honors"><h2 class="disp">افتخارات</h2><ol class="rows" id="rows"></ol></section>
  <section id="history"><h2 class="disp">قهرمان‌های دوره‌های قبل</h2><ul class="tl" id="tl"></ul></section>
@@ -418,6 +446,50 @@ function titleCounts() {
   return Object.keys(count).map(name => ({name, titles: count[name]})).sort((a, b) => b.titles - a.titles || a.name.localeCompare(b.name, "fa"));
 }
 
+
+let selectedProfile = "";
+function renderPlayerProfile(name) {
+  const players = data.players || [];
+  if (!players.length) {
+    $("profilePicker").innerHTML = "";
+    $("profileDetails").innerHTML = '<p class="note">هنوز بازیکنی در لیگ ثبت نشده است.</p>';
+    return;
+  }
+  selectedProfile = players.includes(name) ? name : (players.includes(selectedProfile) ? selectedProfile : players[0]);
+  $("profilePicker").innerHTML = players.map(p => '<button class="'+(p===selectedProfile?'active':'')+'" data-profile="'+esc(p)+'">'+esc(p)+'</button>').join("");
+  const current = data.current.matches || [];
+  const career = data.seasons.flatMap(season => season.matches || []).concat(current);
+  const played = career.filter(m => m.h===selectedProfile || m.a===selectedProfile);
+  let wins=0, draws=0, losses=0, gf=0, ga=0;
+  played.forEach(m => {
+    const home=m.h===selectedProfile, scored=Number(home?m.hg:m.ag)||0, conceded=Number(home?m.ag:m.hg)||0;
+    gf+=scored; ga+=conceded;
+    if(scored>conceded) wins++; else if(scored===conceded) draws++; else losses++;
+  });
+  const recent=played.slice(-5);
+  const titles=data.seasons.filter(season=>season.w===selectedProfile).length;
+  const table=leagueTable(), rank=table.findIndex(p=>p.name===selectedProfile)+1;
+  const pct=played.length?Math.round(wins/played.length*100):0;
+  const form=recent.map(m=>{
+    const home=m.h===selectedProfile, a=Number(home?m.hg:m.ag)||0, b=Number(home?m.ag:m.hg)||0;
+    return a>b?'<span class="form-chip">برد</span>':a===b?'<span class="form-chip draw">مساوی</span>':'<span class="form-chip loss">باخت</span>';
+  }).join("");
+  const currentPlayed=current.filter(m=>m.h===selectedProfile||m.a===selectedProfile).length;
+  $("profileDetails").innerHTML =
+    '<div class="profile-hero"><div class="profile-avatar">⚽</div><div><div class="profile-name">'+esc(selectedProfile)+'</div><div class="profile-sub">بازیکن لیگ محله · کارنامه تمام دوره‌های ثبت‌شده</div></div><div class="profile-rank">#'+toFa(rank||"-")+'<div class="profile-sub">رتبه فعلی</div></div></div>'+
+    '<div class="profile-grid">'+
+    '<div class="profile-stat"><b>'+toFa(played.length)+'</b><span>بازی انجام‌شده</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(wins)+'</b><span>برد</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(gf)+'</b><span>گل زده</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(pct)+'٪</b><span>درصد برد</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(draws)+'</b><span>مساوی</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(losses)+'</b><span>باخت</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(ga)+'</b><span>گل خورده</span></div>'+
+    '<div class="profile-stat"><b>'+toFa(gf-ga)+'</b><span>تفاضل گل</span></div></div>'+
+    '<div class="profile-panel"><h3>فرم پنج بازی اخیر</h3><div class="form-strip">'+(form||'<span class="note">هنوز بازی ثبت نشده</span>')+'</div></div>'+
+    '<div class="profile-panel"><h3>افتخارات</h3><div class="profile-honors"><span>🏆 قهرمانی لیگ</span><strong>'+toFa(titles)+'</strong></div><div class="profile-honors"><span>⚽ گل زده در فصل جاری</span><strong>'+toFa(current.filter(m=>m.h===selectedProfile).reduce((n,m)=>n+(Number(m.hg)||0),0)+current.filter(m=>m.a===selectedProfile).reduce((n,m)=>n+(Number(m.ag)||0),0))+'</strong></div><div class="profile-honors"><span>📅 بازی‌های فصل جاری</span><strong>'+toFa(currentPlayed)+'</strong></div></div>';
+}
+
 function render() {
   pending = null;
   const table = leagueTable(), ms = data.current.matches, titles = titleCounts();
@@ -437,7 +509,7 @@ function render() {
     return `<div class="pc r${pos}"><span class="pos">رتبه ${toFa(pos)}</span><span class="num disp">${toFa(p.pts)}</span><span class="who">${esc(p.name)}</span></div>`;
   }).join("");
   document.querySelector("#tbl tbody").innerHTML = table.map((p, i) =>
-    `<tr><td>${toFa(i + 1)}</td><td>${esc(p.name)}</td><td>${toFa(p.p)}</td><td>${toFa(p.w)}</td><td>${toFa(p.d)}</td><td>${toFa(p.l)}</td><td>${signed(p.gf - p.ga)}</td><td class="disp">${toFa(p.pts)}</td></tr>`).join("");
+    `<tr><td>${toFa(i + 1)}</td><td><button class="player-link" data-open-profile="${esc(p.name)}">${esc(p.name)}</button></td><td>${toFa(p.p)}</td><td>${toFa(p.w)}</td><td>${toFa(p.d)}</td><td>${toFa(p.l)}</td><td>${signed(p.gf - p.ga)}</td><td class="disp">${toFa(p.pts)}</td></tr>`).join("");
 
   $("res").innerHTML = ms.map((m, i) => `<li><div class="sc"><b>${esc(m.h)}</b><b class="disp g">${toFa(m.hg)} − ${toFa(m.ag)}</b><b>${esc(m.a)}</b></div><span class="ad ctl"><button class="g" data-del="${i}" aria-label="حذف نتیجه">×</button></span></li>`).reverse().join("") || "<li>هنوز بازی‌ای ثبت نشده</li>";
 
@@ -516,6 +588,7 @@ function render() {
   $("recordsStats").innerHTML=recordFacts.map(x=>'<div class="st"><div class="v disp">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>').join("");
   const fopts = data.players.map(p=>'<option>'+esc(p)+'</option>').join("");
   $("fixtureHome").innerHTML=fopts; $("fixtureAway").innerHTML=fopts;
+  renderPlayerProfile(selectedProfile);
   $("foot").textContent = `${toFa(data.seasons.length)} دوره تمام شده و ${toFa(data.players.length)} نفر در لیگ هستند. ساخته‌شده برای بچه‌های محل.`;
 
   const opts = data.players.map(p => `<option>${esc(p)}</option>`).join("");
@@ -685,6 +758,21 @@ $("logo").onclick = () => {
 };
 if (location.hash === "#admin") openAdmin();
 initializeCloud();
+
+
+$("tbl").addEventListener("click", e => {
+  const btn=e.target.closest("[data-open-profile]");
+  if(!btn) return;
+  selectedProfile=btn.dataset.openProfile;
+  showSection("playerProfile");
+  renderPlayerProfile(selectedProfile);
+});
+$("profilePicker").addEventListener("click", e => {
+  const btn=e.target.closest("[data-profile]");
+  if(!btn) return;
+  selectedProfile=btn.dataset.profile;
+  renderPlayerProfile(selectedProfile);
+});
 
 // منوی همبرگری و نمایش تک‌بخشی برای کوتاه و مرتب ماندن صفحه
 const menu = $("siteMenu"), shade = $("menuShade"), toggle = $("menuToggle");
