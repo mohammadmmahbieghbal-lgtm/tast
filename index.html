@@ -323,7 +323,9 @@ body.admin #admin.admin-dashboard{display:block}
 #playerProfile .player-link:hover{text-decoration:underline;transform:none}
 @media(max-width:520px){#playerProfile .profile-hero{padding:14px}#playerProfile .profile-grid{gap:7px}}
 
-\n.notify-card,.notify-admin{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.notify-admin textarea{width:100%;min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.push-preview{margin:12px 0;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--accent)}.push-preview p{margin-bottom:0}.notify-admin h3{margin-top:0}\n</style>
+
+.notify-card,.notify-admin{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.notify-admin textarea{width:100%;min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.push-preview{margin:12px 0;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--accent)}.push-preview p{margin-bottom:0}.notify-admin h3{margin-top:0}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v5M9 18h6M8 21h8"/></symbol></svg>
@@ -718,18 +720,31 @@ async function sendLeagueEvent(type,body) {
 }
 async function enablePush() {
  const status=$("pushStatus");
+ status.textContent="در حال فعال‌سازی اعلان‌ها…";
+ const button=$("enablePush");
+ button.disabled=true;
  try {
-  if(!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("این مرورگر از اعلان وب پشتیبانی نمی‌کند.");
+  if(!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("این مرورگر از اعلان وب پشتیبانی نمی‌کند. لطفاً Chrome را امتحان کن.");
+  if(!("Notification" in window)) throw new Error("قابلیت اعلان در این مرورگر در دسترس نیست.");
   if(location.protocol!=="https:" && location.hostname!=="localhost") throw new Error("اعلان فقط روی اتصال امن HTTPS فعال می‌شود.");
-  if(PUSH_VAPID_PUBLIC_KEY==="VAPID_PUBLIC_KEY_TO_CONFIGURE") throw new Error("کلید عمومی اعلان هنوز تنظیم نشده؛ این قابلیت در مرحله آماده‌سازی است.");
+  if(PUSH_VAPID_PUBLIC_KEY==="VAPID_PUBLIC_KEY_TO_CONFIGURE") throw new Error("کلید عمومی اعلان هنوز تنظیم نشده است.");
   const permission=await Notification.requestPermission();
-  if(permission!=="granted") throw new Error("اجازه اعلان داده نشد.");
+  if(permission!=="granted") throw new Error(permission==="denied" ? "اجازه اعلان برای این سایت در تنظیمات مرورگر مسدود شده است." : "برای فعال‌سازی باید اجازه اعلان را بدهی.");
+  status.textContent="اجازه داده شد؛ در حال آماده‌سازی سرویس اعلان…";
   const reg=await navigator.serviceWorker.register("/sw.js");
+  await navigator.serviceWorker.ready;
   let sub=await reg.pushManager.getSubscription();
-  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});
+  if(!sub) {
+    status.textContent="در حال ثبت اشتراک اعلان روی گوشی…";
+    sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});
+  }
+  status.textContent="در حال ذخیره اشتراک در سرور…";
   await pushRequest({action:"subscribe",subscription:sub.toJSON()});
   status.textContent="اعلان‌ها روی این گوشی فعال شدند.";
- } catch(e) { status.textContent=e.message; }
+ } catch(e) {
+  console.error("فعال‌سازی اعلان ناموفق بود:",e);
+  status.textContent="فعال‌سازی انجام نشد: "+(e?.message||"خطای ناشناخته");
+ } finally { button.disabled=false; }
 }
 async function disablePush() {
  try {
@@ -739,8 +754,8 @@ async function disablePush() {
   $("pushStatus").textContent="اعلان‌ها روی این گوشی خاموش شدند.";
  } catch(e){$("pushStatus").textContent=e.message;}
 }
-$("enablePush").onclick=enablePush;
-$("disablePush").onclick=disablePush;
+$("enablePush").addEventListener("click", enablePush);
+$("disablePush").addEventListener("click", () => { $("pushStatus").textContent="در حال خاموش‌کردن اعلان‌ها…"; disablePush(); });
 $("previewPush").onclick=()=>{
  const body=$("pushMessage").value.trim();
  if(!body){$("pushAdminStatus").textContent="اول متن اعلان را بنویس.";return;}
