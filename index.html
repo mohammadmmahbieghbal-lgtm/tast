@@ -97,6 +97,205 @@ textarea{width:100%;height:160px;direction:ltr;font:12px monospace}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 @media (max-width:520px){.podium{gap:4px}.st{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
+
+/* --- طراحی تازه: استادیوم شبانه --- */
+:root{
+  color-scheme:dark;
+  --bg:#070b16;--panel:#101a2d;--line:#263750;--ink:#f3f7ff;
+  --mute:#91a2bd;--gold:#ffd166;--silver:#c4d2e5;--bronze:#d99a67;
+  --accent:#b8f34a;--on:#10170a;
+}
+body{
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(184,243,74,.10),transparent 34rem),
+    radial-gradient(ellipse at 8% 35%,rgba(39,126,170,.10),transparent 30rem),
+    var(--bg);
+  background-attachment:fixed;
+}
+.topbar{
+  background:rgba(7,11,22,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(145,162,189,.16);
+}
+.brand-mini{letter-spacing:-.5px}
+.menu-toggle{background:#111d30;border-color:#31445f;transition:.2s}
+.menu-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+.site-menu{background:#0c1526;border-left-color:#2a3c55}
+.site-menu a{transition:background .18s,color .18s,transform .18s}
+.site-menu a:hover{transform:translateX(-3px)}
+header{
+  position:relative;overflow:hidden;margin-top:22px;padding:32px 26px 26px;
+  border:1px solid rgba(184,243,74,.23);border-radius:24px;
+  background:linear-gradient(125deg,rgba(24,42,58,.97),rgba(12,23,39,.94) 60%,rgba(25,42,37,.88));
+  box-shadow:0 22px 65px rgba(0,0,0,.24);
+}
+header:after{
+  content:"";position:absolute;left:-38px;top:-70px;width:230px;height:230px;
+  border:1px solid rgba(184,243,74,.18);border-radius:50%;
+  box-shadow:0 0 0 24px rgba(184,243,74,.025),0 0 0 50px rgba(184,243,74,.02);
+  pointer-events:none;
+}
+h1{font-size:clamp(3rem,12vw,5.2rem);letter-spacing:-1px;text-shadow:0 8px 35px #0007}
+h1:after{height:6px;width:108px;border-radius:6px;background:linear-gradient(90deg,var(--accent),transparent)}
+header p{font-size:.98rem;position:relative;z-index:1}
+.champ{
+  position:relative;z-index:1;margin-top:26px;padding:15px 18px;
+  border:1px solid rgba(255,209,102,.25);border-radius:16px;
+  background:rgba(255,209,102,.07);
+}
+.champ .ic{color:var(--gold)}
+.champ b{font-size:1.55rem}
+section{
+  margin-top:24px;padding:24px 20px 22px;border:1px solid rgba(145,162,189,.16);
+  border-radius:20px;background:linear-gradient(145deg,rgba(16,26,45,.96),rgba(11,20,35,.96));
+  box-shadow:0 16px 42px rgba(0,0,0,.16);
+}
+section h2{display:flex;align-items:center;gap:10px;font-size:1.55rem;margin-bottom:18px}
+section h2:before{content:"";width:5px;height:25px;border-radius:5px;background:var(--accent);box-shadow:0 0 16px rgba(184,243,74,.35)}
+.podium{gap:10px}
+.pc{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.07);
+  border-top:4px solid var(--c);border-radius:15px 15px 4px 4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  clip-path:none;box-shadow:0 12px 28px #0003;
+}
+.r1{background:linear-gradient(180deg,rgba(255,209,102,.15),rgba(255,255,255,.02))}
+.pc .num{font-size:clamp(3.1rem,13vw,4.7rem);text-shadow:0 0 28px color-mix(in srgb,var(--c) 24%,transparent)}
+.pc .who{margin-top:5px}
+.scroll{border:1px solid rgba(145,162,189,.14);border-radius:14px}
+table{border-collapse:separate;border-spacing:0;overflow:hidden}
+thead{background:#17253b}
+th{padding:12px 7px;border-bottom:1px solid #30445f}
+td{padding:12px 7px}
+tbody tr{background:rgba(255,255,255,.012)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+tbody tr:nth-child(-n+3) td:first-child{box-shadow:inset -3px 0 var(--accent)}
+.row{padding:13px 2px;border-bottom-color:rgba(145,162,189,.16)}
+.row .n{font-size:1.55rem;color:var(--accent)}
+.bar{height:5px;border-radius:8px;overflow:hidden}
+.bar i{border-radius:8px;background:linear-gradient(90deg,#5fba46,var(--accent))}
+.tl li{padding:12px 4px;border-bottom-color:rgba(145,162,189,.17)}
+.sc .g{border:1px solid rgba(184,243,74,.15);border-radius:10px;background:#17283a;color:var(--accent)}
+.st{padding:12px 14px;margin:4px 0 14px;border:1px solid rgba(145,162,189,.16);border-inline-start:3px solid var(--accent);border-radius:12px;background:rgba(255,255,255,.025)}
+.st .v{font-size:2.15rem;color:var(--accent)}
+button{border-radius:10px;transition:transform .16s,filter .16s,background .16s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.g{background:rgba(184,243,74,.06);border-color:rgba(184,243,74,.55);color:var(--accent)}
+input,select,textarea{border-radius:10px;background:#0b1424;border-color:#31445f}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+#admin{background:#101a2d;border-radius:18px}
+footer{border-color:rgba(145,162,189,.2);text-align:center;padding:20px 10px}
+@media(max-width:520px){
+  .wrap{padding-inline:13px}
+  header{margin-top:14px;padding:27px 19px 22px;border-radius:19px}
+  section{padding:20px 14px 18px;border-radius:17px}
+  section h2{font-size:1.4rem}
+  .podium{gap:6px}
+  .r1{min-height:190px}.r2{min-height:150px}.r3{min-height:125px}
+  .pc{padding:12px 4px}
+  th,td{padding:10px 5px;font-size:.82rem}
+}
+
+
+/* --- جزئیات مسابقه‌ای و انیمیشن‌های ظریف --- */
+.champ{margin:0 0 18px;padding:15px 18px;border:1px solid rgba(255,209,102,.35);border-radius:16px;background:rgba(255,209,102,.07)}
+@keyframes sectionEnter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes championGlow{
+  0%,100%{box-shadow:0 0 0 rgba(255,209,102,0)}
+  50%{box-shadow:0 0 28px rgba(255,209,102,.17)}
+}
+@keyframes podiumRise{
+  from{opacity:.45;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+section:not(.view-hidden){animation:sectionEnter .38s ease both}
+.champ{
+  animation:championGlow 3.8s ease-in-out infinite;
+  border-color:rgba(255,209,102,.35);
+}
+
+.podium .pc{animation:podiumRise .55s ease both}
+.podium .pc:nth-child(1){animation-delay:.08s}
+.podium .pc:nth-child(2){animation-delay:.16s}
+.podium .pc:nth-child(3){animation-delay:.24s}
+.podium .r1{outline:1px solid rgba(255,209,102,.25);outline-offset:3px}
+.podium .r1:after{
+  content:"صدرنشین فعلی";position:absolute;top:10px;left:8px;
+  padding:3px 8px;border-radius:20px;background:rgba(255,209,102,.14);
+  color:var(--gold);font-size:.65rem;font-weight:800;
+}
+#res{display:grid;gap:10px}
+#res>li{
+  position:relative;display:block;padding:13px 14px;
+  border:1px solid rgba(145,162,189,.16);border-radius:14px;
+  background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:border-color .2s,transform .2s;
+}
+#res>li:hover{border-color:rgba(184,243,74,.4);transform:translateY(-2px)}
+#res .sc{min-height:38px}
+#res .sc .g{min-width:76px;text-align:center;font-size:1.35rem;font-weight:800}
+#res .sc b:first-child,#res .sc b:last-child{font-size:.98rem}
+#res .ctl{justify-content:flex-start}
+#res .ctl button{margin-top:8px}
+#powerRows .row:first-child{background:linear-gradient(90deg,rgba(184,243,74,.09),transparent);border-radius:10px;padding-inline:10px}
+#powerRows .row:first-child .n{color:var(--gold)}
+#scorers .row:first-child{background:linear-gradient(90deg,rgba(255,209,102,.10),transparent);border-radius:10px;padding-inline:10px}
+#scorers .row:first-child .n{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){
+  section:not(.view-hidden),.podium .pc,.champ{animation:none!important}
+  #res>li,button{transition:none}
+}
+
+
+/* --- طرح یک: داشبورد مدیریتی Football Manager --- */
+#admin.admin-dashboard{
+  display:none;margin-top:34px;padding:0;overflow:hidden;
+  border:1px solid rgba(214,174,83,.38);border-radius:22px;
+  background:linear-gradient(145deg,#111318 0%,#090b10 58%,#17130c 100%);
+  box-shadow:0 24px 70px #0009, inset 0 1px rgba(255,255,255,.045);
+  color:#f4f0e6;
+}
+body.admin #admin.admin-dashboard{display:block}
+.admin-dashboard .admin-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:25px 24px 22px;border-bottom:1px solid rgba(214,174,83,.28);
+  background:radial-gradient(ellipse at 88% 15%,rgba(214,174,83,.17),transparent 42%),linear-gradient(110deg,#191a1d,#101116);
+}
+.admin-dashboard .admin-kicker{font:700 .66rem/1.5 Arial,sans-serif;letter-spacing:2px;color:#c9a75d}
+.admin-dashboard .admin-hero h2{margin:7px 0 2px;color:#f1d18a;font-size:2rem}
+.admin-dashboard .admin-hero h2:before{display:none}
+.admin-dashboard .admin-hero p{margin:0;color:#a8a39a;font-size:.85rem}
+.admin-dashboard .admin-emblem{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid #94743a;border-radius:18px;color:#e6c16e;font-size:2.3rem;background:linear-gradient(145deg,#292216,#111);box-shadow:0 0 30px #d6ae531c}
+.admin-dashboard #cloudStatus,.admin-dashboard #draftNote{margin:16px 20px;padding:12px 14px;border:1px solid #37302a;border-radius:12px;background:#17171a;color:#c6bda9}
+.admin-dashboard #authBox{margin:0 20px 14px;padding:14px;border:1px solid #39332a;border-radius:14px;background:#131417}
+.admin-dashboard h3{margin:24px 20px 10px;color:#e2c47f;font-size:1.05rem}
+.admin-dashboard .mf,.admin-dashboard .f:not(#authBox):not(#plist){margin:0 20px 13px;padding:14px;border:1px solid #35302a;border-radius:14px;background:linear-gradient(135deg,#17181b,#111216)}
+.admin-dashboard .mf{grid-template-columns:1fr 1fr;gap:8px 12px}
+.admin-dashboard .mf label{color:#c6a65e;font-weight:700}
+.admin-dashboard input,.admin-dashboard select,.admin-dashboard textarea{background:#0b0d11;color:#f5f0e5;border:1px solid #49402f;border-radius:10px}
+.admin-dashboard input:focus,.admin-dashboard select:focus,.admin-dashboard textarea:focus{border-color:#d6ae53;outline:2px solid #d6ae532b}
+.admin-dashboard button{background:linear-gradient(135deg,#e4c477,#b58a3b);color:#17130a;border:1px solid #f0d895;border-radius:10px;box-shadow:0 5px 15px #0004}
+.admin-dashboard button.g{background:#1a1a1d;color:#dfc47f;border:1px solid #80683b;box-shadow:none}
+.admin-dashboard button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.admin-dashboard #plist{margin:0 20px 16px;gap:8px}
+.admin-dashboard #plist button{font-size:.8rem}
+.admin-dashboard #out,.admin-dashboard #pubNote{margin:0 20px 12px;width:calc(100% - 40px)}
+.admin-dashboard .note{color:#a9a18f}
+.admin-dashboard #endS{background:linear-gradient(135deg,#5c4926,#332713);color:#f4d78f;border-color:#8c713c}
+.admin-dashboard #makeSchedule{width:100%}
+.admin-dashboard footer{color:#aaa}
+@media(max-width:520px){
+ .admin-dashboard .admin-hero{padding:20px 16px}
+ .admin-dashboard .admin-hero h2{font-size:1.65rem}
+ .admin-dashboard .admin-emblem{width:50px;height:50px;flex-basis:50px}
+ .admin-dashboard .mf,.admin-dashboard .f:not(#authBox):not(#plist){margin-inline:12px;padding:11px}
+ .admin-dashboard #cloudStatus,.admin-dashboard #draftNote{margin-inline:12px}
+ .admin-dashboard #authBox,.admin-dashboard #plist{margin-inline:12px}
+ .admin-dashboard #out,.admin-dashboard #pubNote{margin-inline:12px;width:calc(100% - 24px)}
+}
 </style>
 </head>
 <body>
@@ -110,9 +309,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
  <header>
   <h1 class="disp" id="logo"></h1>
   <p id="subtitle"></p>
-  <div class="champ" id="champ"></div>
  </header>
- <section id="table"><h2 class="disp" id="tableTitle">جدول لیگ</h2><div class="podium" id="pod"></div>
+ <section id="table"><h2 class="disp" id="tableTitle">جدول لیگ</h2><div class="champ" id="champ"></div><div class="podium" id="pod"></div>
   <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>بازیکن</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody></tbody></table></div></section>
  <section id="results"><h2 class="disp">نتایج بازی‌ها</h2><ul class="tl" id="res"></ul></section>
  <section id="honors"><h2 class="disp">افتخارات</h2><ol class="rows" id="rows"></ol></section>
@@ -124,8 +322,11 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
  <section id="calendar"><h2 class="disp">تقویم مسابقات</h2><ul class="tl" id="fixtures"></ul></section>
  <section id="records"><h2 class="disp">رکوردهای تاریخی</h2><div class="stats" id="recordsStats"></div></section>
 
- <section id="admin" class="ad" hidden>
-  <h2 class="disp">پنل مدیریت</h2>
+ <section id="admin" class="ad admin-dashboard" hidden>
+  <div class="admin-hero">
+   <div><span class="admin-kicker">LEAGUE CONTROL · SEASON OPERATIONS</span><h2 class="disp">اتاق مدیریت لیگ</h2><p>مرکز فرماندهی مسابقات، بازیکنان و فصل</p></div>
+   <div class="admin-emblem" aria-hidden="true">♛</div>
+  </div>
   <p class="note" id="cloudStatus">در حال بررسی اتصال فضای ابری…</p>
   <div class="f" id="authBox">
    <input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر">
