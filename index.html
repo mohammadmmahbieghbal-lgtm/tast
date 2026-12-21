@@ -323,14 +323,14 @@ body.admin #admin.admin-dashboard{display:block}
 #playerProfile .player-link:hover{text-decoration:underline;transform:none}
 @media(max-width:520px){#playerProfile .profile-hero{padding:14px}#playerProfile .profile-grid{gap:7px}}
 
-</style>
+\n.notify-card,.notify-admin{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.notify-admin textarea{width:100%;min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.push-preview{margin:12px 0;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--accent)}.push-preview p{margin-bottom:0}.notify-admin h3{margin-top:0}\n</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v5M9 18h6M8 21h8"/></symbol></svg>
 <div class="topbar"><a class="brand-mini disp" href="#top">لیگ محله</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button></div>
 <div class="menu-shade" id="menuShade"></div><nav class="site-menu" id="siteMenu" aria-label="منوی اصلی">
 <div class="menu-head"><b class="disp">منوی لیگ</b><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
-<a href="#table">🏆 جدول لیگ</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a>
+<a href="#table">🏆 جدول لیگ</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
 </nav>
 <div class="wrap" id="top">
  <header>
@@ -349,6 +349,7 @@ body.admin #admin.admin-dashboard{display:block}
  <section id="power"><h2 class="disp">رنکینگ قدرت بازیکنان</h2><p class="note">بر اساس امتیاز عملکرد در پنج بازی آخر هر بازیکن</p><ol class="rows" id="powerRows"></ol></section>
  <section id="calendar"><h2 class="disp">تقویم مسابقات</h2><ul class="tl" id="fixtures"></ul></section>
  <section id="records"><h2 class="disp">رکوردهای تاریخی</h2><div class="stats" id="recordsStats"></div></section>
+ <section id="notifications"><h2 class="disp">اعلان‌های لیگ روی گوشی</h2><p class="note">با فعال‌کردن اعلان‌ها، نتیجه بازی‌ها، تغییر صدرنشین، پایان دوره و بازی‌های جدید را روی گوشی دریافت کن.</p><div class="notify-card"><div class="f"><button id="enablePush">فعال‌سازی اعلان‌ها</button><button class="g" id="disablePush">خاموش‌کردن اعلان‌ها</button></div><p class="note" id="pushStatus">برای دریافت اعلان، این سایت را در مرورگر اندروید باز کن و اجازه اعلان را بده.</p></div></section>
 
  <section id="admin" class="ad admin-dashboard" hidden>
   <div class="admin-hero">
@@ -371,6 +372,7 @@ body.admin #admin.admin-dashboard{display:block}
   <div class="f"><button class="g" id="reset">پاک کردن تغییرات این گوشی</button><button id="pub">گرفتن کد برای انتشار</button></div>
   <textarea id="out" hidden readonly aria-label="کد داده"></textarea>
   <p class="note" id="pubNote" hidden>این متن را کامل کپی کن، فایل data.js را در GitHub باز کن، با آیکون مداد همه‌اش را پاک کن، این متن را بچسبان و Commit changes بزن.</p>
+  <div class="notify-admin"><h3>ارسال اعلان همگانی</h3><textarea id="pushMessage" rows="3" maxlength="180" placeholder="متن اعلان برای همه مشترک‌ها"></textarea><button id="previewPush">پیش‌نمایش اعلان</button><div id="pushPreview" hidden><div class="push-preview"><b id="previewTitle">لیگ محله</b><p id="previewBody"></p></div><button id="confirmPush">تأیید و ارسال به همه</button><button class="g" id="cancelPush">انصراف</button></div><p class="note" id="pushAdminStatus"></p></div>
  </section>
  <footer id="foot"></footer>
 </div>
@@ -605,17 +607,23 @@ function render() {
 $("addM").onclick = () => {
   const h = $("home").value, a = $("away").value, hg = parseInt($("hg").value), ag = parseInt($("ag").value);
   if (!h || !a || h === a || isNaN(hg) || isNaN(ag) || hg < 0 || ag < 0) return;
+  const previousLeader=leagueTable()[0]?.name;
   data.current.matches.push({h, a, hg, ag});
   $("hg").value = $("ag").value = "";
   saveDraft();
+  sendLeagueEvent("result",h+" "+hg+" - "+ag+" "+a);
+  const newLeader=leagueTable()[0]?.name;
+  if(newLeader && newLeader!==previousLeader) sendLeagueEvent("leader","صدرنشین جدید لیگ: "+newLeader);
 };
 $("endS").onclick = e => {
   const lead = leagueTable()[0];
   if (!lead || !data.current.matches.length) return;
   if (pending !== "end") { pending = "end"; e.target.textContent = "مطمئنی؟ دوباره بزن"; return; }
-  data.seasons.push({t: data.current.t, w: lead.name, matches: clone(data.current.matches)});
+  const completedTitle=data.current.t;
+  data.seasons.push({t: completedTitle, w: lead.name, matches: clone(data.current.matches)});
   data.current = {t: "دوره " + toFa(data.seasons.length + 1), matches: []};
   saveDraft();
+  sendLeagueEvent("season",""+completedTitle+" به پایان رسید؛ قهرمان: "+lead.name);
   e.target.textContent = "پایان دوره و ثبت قهرمان";
 };
 $("addP").onclick = () => {
@@ -632,6 +640,7 @@ $("addFixture").onclick = () => {
   data.current.fixtures.push({h,a,date:"",leg:"رفت"});
   data.current.fixtures.push({h:a,a:h,date:"",leg:"برگشت"});
   saveDraft();
+  sendLeagueEvent("fixture","بازی جدید: "+h+" مقابل "+a+" (رفت و برگشت)");
 };
 $("makeSchedule").onclick = () => {
   if (data.players.length !== 4) { $("cloudStatus").textContent = "برای ساخت برنامه رفت‌وبرگشت باید دقیقاً ۴ بازیکن در لیگ باشند."; return; }
@@ -687,7 +696,68 @@ $("pub").onclick = () => {
 };
 
 
-// ورود مدیر و بررسی دسترسی از جدول admin_users
+// اعلان‌های Web Push
+const PUSH_FN = SUPABASE_URL + "/functions/v1/push-notifications";
+const PUSH_VAPID_PUBLIC_KEY = "VAPID_PUBLIC_KEY_TO_CONFIGURE";
+function urlBase64ToUint8Array(base64String) {
+ const padding = "=".repeat((4 - base64String.length % 4) % 4);
+ const raw = atob((base64String + padding).replace(/-/g, "+").replace(/_/g, "/"));
+ return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+async function pushRequest(payload, authenticated=false) {
+ const {data:{session}} = await sb.auth.getSession();
+ const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};
+ if(authenticated && session?.access_token) headers.Authorization="Bearer "+session.access_token;
+ const res=await fetch(PUSH_FN,{method:"POST",headers,body:JSON.stringify(payload)});
+ const out=await res.json().catch(()=>({error:"پاسخ نامعتبر سرور"}));
+ if(!res.ok) throw new Error(out.error||"خطا در سرویس اعلان");
+ return out;
+}
+async function sendLeagueEvent(type,body) {
+ try { if(isAdmin && adminSession) await pushRequest({action:"event",event:type,title:"لیگ محله",body},true); } catch(e) { console.warn("Push event:",e.message); }
+}
+async function enablePush() {
+ const status=$("pushStatus");
+ try {
+  if(!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("این مرورگر از اعلان وب پشتیبانی نمی‌کند.");
+  if(location.protocol!=="https:" && location.hostname!=="localhost") throw new Error("اعلان فقط روی اتصال امن HTTPS فعال می‌شود.");
+  if(PUSH_VAPID_PUBLIC_KEY==="VAPID_PUBLIC_KEY_TO_CONFIGURE") throw new Error("کلید عمومی اعلان هنوز تنظیم نشده؛ این قابلیت در مرحله آماده‌سازی است.");
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted") throw new Error("اجازه اعلان داده نشد.");
+  const reg=await navigator.serviceWorker.register("/sw.js");
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(PUSH_VAPID_PUBLIC_KEY)});
+  await pushRequest({action:"subscribe",subscription:sub.toJSON()});
+  status.textContent="اعلان‌ها روی این گوشی فعال شدند.";
+ } catch(e) { status.textContent=e.message; }
+}
+async function disablePush() {
+ try {
+  const reg=await navigator.serviceWorker.getRegistration();
+  const sub=await reg?.pushManager.getSubscription();
+  if(sub){await pushRequest({action:"unsubscribe",endpoint:sub.endpoint});await sub.unsubscribe();}
+  $("pushStatus").textContent="اعلان‌ها روی این گوشی خاموش شدند.";
+ } catch(e){$("pushStatus").textContent=e.message;}
+}
+$("enablePush").onclick=enablePush;
+$("disablePush").onclick=disablePush;
+$("previewPush").onclick=()=>{
+ const body=$("pushMessage").value.trim();
+ if(!body){$("pushAdminStatus").textContent="اول متن اعلان را بنویس.";return;}
+ $("previewBody").textContent=body;
+ $("pushPreview").hidden=false;
+ $("pushAdminStatus").textContent="این پیش‌نمایش برای همه مشترک‌ها ارسال خواهد شد.";
+};
+$("cancelPush").onclick=()=>{$("pushPreview").hidden=true;};
+$("confirmPush").onclick=async()=>{
+ if(!isAdmin || !adminSession){$("pushAdminStatus").textContent="فقط مدیر واردشده می‌تواند اعلان بفرستد.";return;}
+ const body=$("pushMessage").value.trim(); if(!body)return;
+ $("confirmPush").disabled=true;
+ try {const r=await pushRequest({action:"send",title:"لیگ محله",body},true);$("pushAdminStatus").textContent="ارسال انجام شد؛ "+(r.sent||0)+" اعلان ارسال شد."; $("pushPreview").hidden=true;$("pushMessage").value="";}
+ catch(e){$("pushAdminStatus").textContent="ارسال ناموفق: "+e.message;}
+ finally{$("confirmPush").disabled=false;}
+};
+\n// ورود مدیر و بررسی دسترسی از جدول admin_users
 async function refreshAdmin(session) {
   adminSession = session || null;
   isAdmin = false;
