@@ -4,8 +4,6 @@ self.addEventListener("push", event => {
   const title = payload.title || "لیگ محله";
   const options = {
     body: payload.body || "خبر تازه‌ای از لیگ محله داری.",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
     data: { url: payload.url || "/#table" },
     tag: payload.tag || "league-update",
     renotify: true
