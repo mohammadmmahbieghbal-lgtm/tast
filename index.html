@@ -889,5 +889,70 @@ document.querySelector(".brand-mini").addEventListener("click",e=>{e.preventDefa
 showSection("table");
 
 </script>
+
+<script>
+// کنترل مستقل اعلان‌ها؛ جدا از اسکریپت اصلی تا خطای احتمالی آن مانع کار دکمه‌ها نشود.
+(() => {
+ const status = document.getElementById("pushStatus");
+ const enable = document.getElementById("enablePush");
+ const disable = document.getElementById("disablePush");
+ if (!status || !enable || !disable) return;
+ const API = "https://fiyksivegzvkisgqrrsw.supabase.co/functions/v1/push-notifications";
+ const KEY = "sb_publishable_BtRm2FDtxXNUYbvHcQdg-g_WKl5CI3g";
+ const VAPID = "BPkiPXdg9hELCdp6lvZyXk3lG5Ji5gEoCEPpkg5ph6mYCyOjYsEJL5lUBel0lRAlk1UIpIRd_0CvMFXVtgm2Aog";
+ const say = message => { status.textContent = message; status.style.color = "#c7ff55"; };
+ const bytes = value => {
+   const pad = "=".repeat((4-value.length%4)%4);
+   return Uint8Array.from(atob((value+pad).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+ };
+ async function request(payload) {
+   const response = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify(payload)});
+   const result = await response.json().catch(()=>({}));
+   if(!response.ok) throw new Error(result.error || ("خطای سرور: "+response.status));
+   return result;
+ }
+ enable.onclick = async () => {
+   enable.disabled = true;
+   say("۱ از ۴: بررسی پشتیبانی مرورگر…");
+   try {
+     if(!("serviceWorker" in navigator)) throw new Error("این مرورگر Service Worker را پشتیبانی نمی‌کند؛ Chrome را به‌روز کن.");
+     if(!("PushManager" in window) || !("Notification" in window)) throw new Error("قابلیت اعلان در این مرورگر در دسترس نیست.");
+     if(location.protocol!=="https:") throw new Error("برای اعلان باید سایت با HTTPS باز شود.");
+     say("۲ از ۴: گرفتن اجازه اعلان…");
+     const permission = await Notification.requestPermission();
+     if(permission!=="granted") throw new Error(permission==="denied" ? "اجازه اعلان در تنظیمات مرورگر مسدود شده است." : "اجازه اعلان داده نشد.");
+     say("۳ از ۴: آماده‌سازی سرویس اعلان…");
+     const registration = await navigator.serviceWorker.register("/sw.js");
+     await navigator.serviceWorker.ready;
+     let subscription = await registration.pushManager.getSubscription();
+     if(!subscription) subscription = await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(VAPID)});
+     say("۴ از ۴: ذخیره اشتراک روی سرور…");
+     await request({action:"subscribe",subscription:subscription.toJSON()});
+     say("اعلان‌ها با موفقیت روی این گوشی فعال شدند. برای دریافت اعلان آزمایشی، منتظر مرحله بعد باش.");
+   } catch(error) {
+     console.error("Push activation error:",error);
+     say("فعال‌سازی انجام نشد: "+(error?.message || String(error)));
+   } finally { enable.disabled = false; }
+ };
+ disable.onclick = async () => {
+   disable.disabled = true;
+   say("در حال خاموش‌کردن اعلان‌ها…");
+   try {
+     const registration = await navigator.serviceWorker.getRegistration();
+     const subscription = await registration?.pushManager.getSubscription();
+     if(subscription) {
+       await request({action:"unsubscribe",endpoint:subscription.endpoint});
+       await subscription.unsubscribe();
+     }
+     say("اعلان‌ها روی این گوشی خاموش شدند.");
+   } catch(error) {
+     console.error("Push disable error:",error);
+     say("خاموش‌کردن انجام نشد: "+(error?.message || String(error)));
+   } finally { disable.disabled = false; }
+ };
+ say("آماده فعال‌سازی اعلان‌ها. روی دکمه سبز بزن.");
+})();
+</script>
+
 </body>
 </html>
