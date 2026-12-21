@@ -249,6 +249,53 @@ section:not(.view-hidden){animation:sectionEnter .38s ease both}
   #res>li,button{transition:none}
 }
 
+
+/* --- طرح یک: داشبورد مدیریتی Football Manager --- */
+#admin.admin-dashboard{
+  display:none;margin-top:34px;padding:0;overflow:hidden;
+  border:1px solid rgba(214,174,83,.38);border-radius:22px;
+  background:linear-gradient(145deg,#111318 0%,#090b10 58%,#17130c 100%);
+  box-shadow:0 24px 70px #0009, inset 0 1px rgba(255,255,255,.045);
+  color:#f4f0e6;
+}
+body.admin #admin.admin-dashboard{display:block}
+.admin-dashboard .admin-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:25px 24px 22px;border-bottom:1px solid rgba(214,174,83,.28);
+  background:radial-gradient(ellipse at 88% 15%,rgba(214,174,83,.17),transparent 42%),linear-gradient(110deg,#191a1d,#101116);
+}
+.admin-dashboard .admin-kicker{font:700 .66rem/1.5 Arial,sans-serif;letter-spacing:2px;color:#c9a75d}
+.admin-dashboard .admin-hero h2{margin:7px 0 2px;color:#f1d18a;font-size:2rem}
+.admin-dashboard .admin-hero h2:before{display:none}
+.admin-dashboard .admin-hero p{margin:0;color:#a8a39a;font-size:.85rem}
+.admin-dashboard .admin-emblem{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid #94743a;border-radius:18px;color:#e6c16e;font-size:2.3rem;background:linear-gradient(145deg,#292216,#111);box-shadow:0 0 30px #d6ae531c}
+.admin-dashboard #cloudStatus,.admin-dashboard #draftNote{margin:16px 20px;padding:12px 14px;border:1px solid #37302a;border-radius:12px;background:#17171a;color:#c6bda9}
+.admin-dashboard #authBox{margin:0 20px 14px;padding:14px;border:1px solid #39332a;border-radius:14px;background:#131417}
+.admin-dashboard h3{margin:24px 20px 10px;color:#e2c47f;font-size:1.05rem}
+.admin-dashboard .mf,.admin-dashboard .f:not(#authBox):not(#plist){margin:0 20px 13px;padding:14px;border:1px solid #35302a;border-radius:14px;background:linear-gradient(135deg,#17181b,#111216)}
+.admin-dashboard .mf{grid-template-columns:1fr 1fr;gap:8px 12px}
+.admin-dashboard .mf label{color:#c6a65e;font-weight:700}
+.admin-dashboard input,.admin-dashboard select,.admin-dashboard textarea{background:#0b0d11;color:#f5f0e5;border:1px solid #49402f;border-radius:10px}
+.admin-dashboard input:focus,.admin-dashboard select:focus,.admin-dashboard textarea:focus{border-color:#d6ae53;outline:2px solid #d6ae532b}
+.admin-dashboard button{background:linear-gradient(135deg,#e4c477,#b58a3b);color:#17130a;border:1px solid #f0d895;border-radius:10px;box-shadow:0 5px 15px #0004}
+.admin-dashboard button.g{background:#1a1a1d;color:#dfc47f;border:1px solid #80683b;box-shadow:none}
+.admin-dashboard button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.admin-dashboard #plist{margin:0 20px 16px;gap:8px}
+.admin-dashboard #plist button{font-size:.8rem}
+.admin-dashboard #out,.admin-dashboard #pubNote{margin:0 20px 12px;width:calc(100% - 40px)}
+.admin-dashboard .note{color:#a9a18f}
+.admin-dashboard #endS{background:linear-gradient(135deg,#5c4926,#332713);color:#f4d78f;border-color:#8c713c}
+.admin-dashboard #makeSchedule{width:100%}
+.admin-dashboard footer{color:#aaa}
+@media(max-width:520px){
+ .admin-dashboard .admin-hero{padding:20px 16px}
+ .admin-dashboard .admin-hero h2{font-size:1.65rem}
+ .admin-dashboard .admin-emblem{width:50px;height:50px;flex-basis:50px}
+ .admin-dashboard .mf,.admin-dashboard .f:not(#authBox):not(#plist){margin-inline:12px;padding:11px}
+ .admin-dashboard #cloudStatus,.admin-dashboard #draftNote{margin-inline:12px}
+ .admin-dashboard #authBox,.admin-dashboard #plist{margin-inline:12px}
+ .admin-dashboard #out,.admin-dashboard #pubNote{margin-inline:12px;width:calc(100% - 24px)}
+}
 </style>
 </head>
 <body>
@@ -275,8 +322,11 @@ section:not(.view-hidden){animation:sectionEnter .38s ease both}
  <section id="calendar"><h2 class="disp">تقویم مسابقات</h2><ul class="tl" id="fixtures"></ul></section>
  <section id="records"><h2 class="disp">رکوردهای تاریخی</h2><div class="stats" id="recordsStats"></div></section>
 
- <section id="admin" class="ad" hidden>
-  <h2 class="disp">پنل مدیریت</h2>
+ <section id="admin" class="ad admin-dashboard" hidden>
+  <div class="admin-hero">
+   <div><span class="admin-kicker">LEAGUE CONTROL · SEASON OPERATIONS</span><h2 class="disp">اتاق مدیریت لیگ</h2><p>مرکز فرماندهی مسابقات، بازیکنان و فصل</p></div>
+   <div class="admin-emblem" aria-hidden="true">♛</div>
+  </div>
   <p class="note" id="cloudStatus">در حال بررسی اتصال فضای ابری…</p>
   <div class="f" id="authBox">
    <input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر">
