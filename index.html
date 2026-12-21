@@ -772,7 +772,8 @@ $("confirmPush").onclick=async()=>{
  catch(e){$("pushAdminStatus").textContent="ارسال ناموفق: "+e.message;}
  finally{$("confirmPush").disabled=false;}
 };
-\n// ورود مدیر و بررسی دسترسی از جدول admin_users
+
+// ورود مدیر و بررسی دسترسی از جدول admin_users
 async function refreshAdmin(session) {
   adminSession = session || null;
   isAdmin = false;
