@@ -326,6 +326,14 @@ body.admin #admin.admin-dashboard{display:block}
 
 .notify-card,.notify-admin{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.notify-admin textarea{width:100%;min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.push-preview{margin:12px 0;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--accent)}.push-preview p{margin-bottom:0}.notify-admin h3{margin-top:0}
 
+
+/* تالار افسانه‌ها؛ تم سلطنتی طلایی */
+.legends-section{--legend-gold:#e8bd59}
+.legends-banner{position:relative;overflow:hidden;padding:26px 22px;border:1px solid #8c6a2e;border-radius:22px;background:radial-gradient(circle at 80% 10%,#80602755,transparent 42%),linear-gradient(135deg,#211a0e,#090a0d 72%);box-shadow:0 18px 50px #0006}
+.legends-kicker{font-size:.7rem;letter-spacing:2px;color:#e8bd59}.legends-banner h2{color:#f5d98b;font-size:2rem;margin:8px 0}.legends-banner p{color:#c9b98f;margin:0}.legends-crown{position:absolute;left:18px;top:14px;font-size:4.2rem;color:#d9ad4f88}
+.legends-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.legend-metric{padding:13px 8px;text-align:center;border:1px solid #745b2e;border-radius:14px;background:linear-gradient(145deg,#211b10,#101014)}.legend-metric b{display:block;color:#f1cf78;font-size:1.5rem}.legend-metric span{font-size:.76rem;color:#c5b58e}
+.legends-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.legend-card{padding:15px;border:1px solid #72582b;border-radius:16px;background:linear-gradient(145deg,#211b12,#0d1017 70%);min-width:0}.legend-card:first-child{border-color:#d7ad51;box-shadow:inset 0 0 24px #c89b321c}.legend-rank{color:#d9b45f;font-size:.78rem}.legend-name{font-size:1.18rem;font-weight:800;color:#fff0c6;overflow-wrap:anywhere}.legend-score{font-size:1.65rem;color:#edc66a;font-weight:800}.legend-meta{display:flex;justify-content:space-between;gap:8px;color:#b8aa8b;font-size:.78rem;border-top:1px solid #584626;margin-top:8px;padding-top:8px}.legend-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid #a17b36;border-radius:20px;color:#e8c878;font-size:.72rem}.legends-footnote{font-size:.78rem;color:var(--mute);margin-top:14px}
+@media(max-width:520px){.legends-grid{grid-template-columns:1fr}.legends-crown{font-size:3rem}.legends-summary{gap:5px}.legend-metric span{font-size:.68rem}}
 </style>
 </head>
 <body>
@@ -333,7 +341,7 @@ body.admin #admin.admin-dashboard{display:block}
 <div class="topbar"><a class="brand-mini disp" href="#top">لیگ محله</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button></div>
 <div class="menu-shade" id="menuShade"></div><nav class="site-menu" id="siteMenu" aria-label="منوی اصلی">
 <div class="menu-head"><b class="disp">منوی لیگ</b><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
-<a href="#table">🏆 جدول لیگ</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
+<a href="#table">🏆 جدول لیگ</a><a href="#legends">👑 تالار افسانه‌های محله</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
 </nav>
 <div class="wrap" id="top">
  <header>
@@ -353,6 +361,11 @@ body.admin #admin.admin-dashboard{display:block}
  <section id="calendar"><h2 class="disp">تقویم مسابقات</h2><ul class="tl" id="fixtures"></ul></section>
  <section id="records"><h2 class="disp">رکوردهای تاریخی</h2><div class="stats" id="recordsStats"></div></section>
 
+ <section id="legends" class="legends-section">
+  <div class="legends-banner"><span class="legends-kicker">MAHALEH · HALL OF LEGENDS</span><h2 class="disp">تالار افسانه‌های محله</h2><p>نام‌هایی که در تاریخ رقابت‌های محله ماندگار شده‌اند</p><div class="legends-crown">♛</div></div>
+  <div class="legends-summary" id="legendsSummary"></div><div class="legends-grid" id="legendsGrid"></div>
+  <p class="legends-footnote">امتیاز افتخار بر پایه قهرمانی‌ها، بردها و بازی‌های ثبت‌شده محاسبه می‌شود؛ این امتیاز رتبه‌بندی نمایشی است.</p>
+ </section>
  <section id="notifications"><h2 class="disp">اعلان‌های لیگ روی گوشی</h2><p class="note">با فعال‌کردن اعلان‌ها، نتیجه بازی‌ها، تغییر صدرنشین، پایان دوره و بازی‌های جدید را روی گوشی دریافت کن.</p><div class="notify-card"><div class="f"><button id="enablePush">فعال‌سازی اعلان‌ها</button><button class="g" id="disablePush">خاموش‌کردن اعلان‌ها</button></div><p class="note" id="pushStatus">برای دریافت اعلان، این سایت را در مرورگر اندروید باز کن و اجازه اعلان را بده.</p></div></section>
  <section id="admin" class="ad admin-dashboard" hidden>
   <div class="admin-hero">
@@ -591,6 +604,17 @@ function render() {
   });
   const recordFacts = [[highest?toFa(highest.hg+highest.ag):"-","پرگل‌ترین بازی"],[bestMargin?toFa(Math.abs(bestMargin.hg-bestMargin.ag)):"-","بزرگ‌ترین اختلاف گل"],[toFa(longest),"بیشترین برد متوالی (تعداد)"]];
   $("recordsStats").innerHTML=recordFacts.map(x=>'<div class="st"><div class="v disp">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>').join("");
+
+  // تالار افسانه‌ها؛ فقط داده‌های واقعی ثبت‌شده
+  const legendMatches = data.seasons.flatMap(season => season.matches || []).concat(ms);
+  const legendRows = data.players.map(name => {
+    const played = legendMatches.filter(m => m.h === name || m.a === name);
+    const wins = played.filter(m => (m.h === name && Number(m.hg) > Number(m.ag)) || (m.a === name && Number(m.ag) > Number(m.hg))).length;
+    const titlesWon = data.seasons.filter(season => season.w === name).length;
+    return {name, played:played.length, wins, titlesWon, honorScore:titlesWon*100+wins*3+played.length};
+  }).sort((a,b) => b.honorScore-a.honorScore || b.titlesWon-a.titlesWon || a.name.localeCompare(b.name,"fa"));
+  $("legendsSummary").innerHTML = [[toFa(data.players.length),"بازیکن ثبت‌شده"],[toFa(data.seasons.length),"دوره قهرمانی"],[toFa(legendMatches.length),"بازی ثبت‌شده"]].map(x=>'<div class="legend-metric"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+  $("legendsGrid").innerHTML = legendRows.length ? legendRows.map((p,i)=>'<article class="legend-card"><div class="legend-rank">رتبه '+toFa(i+1)+'</div><div class="legend-name">'+esc(p.name)+'</div><div class="legend-score">'+toFa(p.honorScore)+' <small>امتیاز افتخار</small></div><span class="legend-badge">'+(p.titlesWon?'🏆 قهرمان '+toFa(p.titlesWon)+' دوره':'⚽ در مسیر اسطوره‌شدن')+'</span><div class="legend-meta"><span>'+toFa(p.wins)+' برد</span><span>'+toFa(p.played)+' بازی</span></div></article>').join("") : '<p class="note">هنوز داده‌ای برای تالار ثبت نشده است.</p>';
   const fopts = data.players.map(p=>'<option>'+esc(p)+'</option>').join("");
   $("fixtureHome").innerHTML=fopts; $("fixtureAway").innerHTML=fopts;
   renderPlayerProfile(selectedProfile);
