@@ -889,6 +889,7 @@ if($("headToHead")){
   if(error){alert("به‌روزرسانی انجام نشد: "+error.message);return;}
   await h2hLoad();
  };
+ $("h2hPlayerActions").onclick=$("h2hChallenges").onclick;
 }
 \n// اعلان‌های Web Push
 const PUSH_FN = SUPABASE_URL + "/functions/v1/push-notifications";
