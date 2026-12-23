@@ -358,14 +358,74 @@ body.admin #admin.admin-dashboard{display:block}
 #headToHead .h2h-form label{font-size:.8rem;color:var(--mute)}
 #headToHead .h2h-form button{grid-column:1/-1}
 @media(max-width:520px){#headToHead{padding:18px 12px}#headToHead .h2h-form{grid-template-columns:1fr}#headToHead .h2h-form button{grid-column:auto}}
-\n</style>
+\n
+/* --- MAHALEH COMMAND CENTER MENU --- */
+.site-menu{
+ width:min(430px,94vw);padding:calc(16px + env(safe-area-inset-top,0px)) 17px calc(22px + env(safe-area-inset-bottom,0px));
+ gap:15px;background:radial-gradient(ellipse at 85% 0%,rgba(184,243,74,.10),transparent 42%),linear-gradient(160deg,#0b1728,#080f1c 72%);
+ border-left:1px solid rgba(184,243,74,.25);box-shadow:-24px 0 70px #0009;
+}
+.menu-head{align-items:center;padding:3px 2px 15px;margin:0;border-bottom:1px solid rgba(145,162,189,.2)}
+.menu-brand{display:flex;flex-direction:column;line-height:1.35}
+.menu-brand .menu-kicker{font:700 .58rem Arial,sans-serif;letter-spacing:2px;color:var(--accent)}
+.menu-brand .disp{font-size:1.65rem;color:#f4f7ff}
+.menu-brand small{font:600 .58rem Arial,sans-serif;letter-spacing:1.2px;color:#8196ad}
+.menu-close{width:38px;height:38px;border:1px solid #34465d;border-radius:11px;background:#142238;color:#eaf1fa;font-size:1.5rem;line-height:1}
+.site-menu a{padding:0;color:var(--ink);font-weight:600}
+.site-menu a:hover,.site-menu a:focus-visible,.site-menu a.active{background:transparent;color:var(--ink);outline:none}
+.site-menu .menu-feature{
+ display:flex;flex-direction:column;gap:9px;padding:15px;border:1px solid rgba(121,198,91,.72);border-radius:19px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(184,243,74,.16),transparent 65%),linear-gradient(135deg,#153b36,#10232d 75%);
+ box-shadow:0 12px 32px #0005,inset 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden;
+}
+.menu-feature:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #a8ef6d20;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 18px #a8ef6d09,0 0 0 38px #a8ef6d06;pointer-events:none}
+.menu-feature-top,.menu-enter{display:flex;align-items:center;justify-content:space-between}
+.menu-feature-top small{font:800 .6rem Arial,sans-serif;letter-spacing:1.5px;color:#b8ef8a}
+.menu-feature-top b{font-size:1.35rem;color:#e9ca72}
+.menu-feature strong{font:900 clamp(1.65rem,8vw,2rem)/1 Arial,sans-serif;letter-spacing:.3px;color:#f7fff3;text-align:center;text-shadow:0 0 25px #a8ef6d30}
+.menu-feature-tag{text-align:center;font:700 .58rem Arial,sans-serif;letter-spacing:1.3px;color:#b6ee7d}
+.menu-versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px;padding:10px 5px;border-block:1px solid #b8ef8a27;color:#f0f5ed;text-align:center;font-size:.7rem}
+.menu-versus b{font:900 1.15rem Arial,sans-serif;color:#e9ca72}
+.menu-feature-note{text-align:center;color:#b8cbbd;font-size:.68rem}
+.menu-enter{font:800 .62rem Arial,sans-serif;letter-spacing:.8px;color:#c4f58e}
+.menu-enter b{font-size:1.2rem}
+.menu-group{display:flex;flex-direction:column;gap:8px}
+.menu-group-title{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.menu-group-title span{font:800 .62rem Arial,sans-serif;letter-spacing:1.3px;color:#d9bc70}
+.menu-group-title small{font-size:.65rem;color:#8498ae}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-grid a{min-height:75px;padding:11px;border:1px solid #2b3d54;border-radius:13px;background:linear-gradient(145deg,#17283e,#111d30);display:flex;flex-direction:column;justify-content:space-between;gap:7px;transition:.18s}
+.menu-grid a i{font-style:normal;font-size:1.15rem}
+.menu-grid a b{font-size:.75rem}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding:8px;border:1px solid #293b51;border-radius:13px;background:#101d2e}
+.menu-list a{display:flex;align-items:center;gap:8px;padding:8px 5px;border-radius:8px;font-size:.72rem}
+.menu-list a i,.menu-notifications i{font-style:normal;font-size:1rem}
+.menu-list a:hover,.menu-list a.active{background:#1b3044;color:var(--accent)}
+.menu-notifications{display:flex!important;align-items:center;gap:10px;padding:12px 13px!important;border:1px solid #34465d;border-radius:12px;background:#142338}
+.menu-notifications b{font-size:.78rem}
+.menu-notifications span{margin-inline-start:auto;color:var(--accent)}
+.site-menu a:hover{transform:translateY(-1px)}
+@media(max-width:380px){.site-menu{padding-inline:13px}.menu-versus{font-size:.64rem}.menu-list a{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){.site-menu a,.menu-grid a{transition:none}}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v5M9 18h6M8 21h8"/></symbol></svg>
 <div class="topbar"><a class="brand-mini disp" href="#top">لیگ محله</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button></div>
 <div class="menu-shade" id="menuShade"></div><nav class="site-menu" id="siteMenu" aria-label="منوی اصلی">
-<div class="menu-head"><b class="disp">منوی لیگ</b><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
-<a href="#table">🏆 جدول لیگ</a><a href="#headToHead">⚔️ HEAD TO HEAD</a><a href="#legends">👑 تالار افسانه‌های محله</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
+<div class="menu-head"><div class="menu-brand"><span class="menu-kicker">CLUB HEADQUARTERS</span><b class="disp">MAHALEH FC</b><small>CHAMPIONSHIP CONTROL</small></div><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
+<a class="menu-feature" href="#headToHead"><span class="menu-feature-top"><small>ELITE MATCH CENTER</small><b>♛</b></span><strong>HEAD TO HEAD</strong><span class="menu-feature-tag">THE ROAD TO THE THRONE</span><span class="menu-versus"><span>🛡️ بازیکن میزبان</span><b>VS</b><span>🛡️ بازیکن مهمان</span></span><span class="menu-feature-note">چالش مستقیم • ثبت نتیجه • تأیید حریف • رنکینگ دائمی</span><span class="menu-enter">ENTER THE BATTLE <b>←</b></span></a>
+<div class="menu-group"><div class="menu-group-title"><span>MATCH CENTER</span><small>رقابت‌ها</small></div><div class="menu-grid">
+<a href="#table"><i>🏆</i><b>جدول لیگ</b></a><a href="#playerProfile"><i>👤</i><b>پروفایل بازیکنان</b></a><a href="#calendar"><i>📅</i><b>برنامه بازی‌ها</b></a><a href="#results"><i>⚽</i><b>نتایج مسابقات</b></a>
+</div></div>
+<div class="menu-group"><div class="menu-group-title"><span>LEGACY & GLORY</span><small>افتخارات</small></div><div class="menu-list">
+<a href="#legends"><i>👑</i><b>تالار افسانه‌های محله</b></a><a href="#goldenboot"><i>🥇</i><b>کفش طلا</b></a><a href="#honors"><i>🏅</i><b>افتخارات</b></a><a href="#history"><i>📜</i><b>تاریخچه قهرمانان</b></a>
+</div></div>
+<div class="menu-group"><div class="menu-group-title"><span>ANALYTICS CENTER</span><small>آمار و رکوردها</small></div><div class="menu-list">
+<a href="#stats"><i>📊</i><b>آمار دوره</b></a><a href="#power"><i>🔥</i><b>رنکینگ قدرت</b></a><a href="#records"><i>💎</i><b>رکوردهای تاریخی</b></a><a href="#seasonFinale"><i>🎬</i><b>پایان فصل</b></a>
+</div></div>
+<a class="menu-notifications" href="#notifications"><i>🔔</i><b>اعلان‌های گوشی</b><span>←</span></a>
 </nav>
 <div class="wrap" id="top">
  <header>
