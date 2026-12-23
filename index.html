@@ -424,16 +424,6 @@ body.admin #admin.admin-dashboard{display:block}
   </div>
   <div class="h2h-metrics"><div class="h2h-metric"><b id="h2hPlayers">۰</b><span>بازیکن</span></div><div class="h2h-metric"><b id="h2hPlayed">۰</b><span>نبرد تأییدشده</span></div><div class="h2h-metric"><b>∞</b><span>رقابت دائمی</span></div></div>
   <div class="h2h-panel"><h3>01 / GLOBAL POWER RANKING</h3><p class="note">امتیازها فقط از مسابقات H2H تأییدشده محاسبه می‌شوند.</p><div class="h2h-table" id="h2hRanking"><div class="h2h-empty">در حال بارگذاری جدول…</div></div></div>
-  <div class="h2h-panel" id="h2hPlayerAccount">
-   <h3>PLAYER IDENTITY / حساب اختصاصی بازیکن</h3>
-   <p class="note">با ایمیل و رمز شخصی وارد شو. اتصال حساب به نام بازیکن پس از تأیید مدیر فعال می‌شود.</p>
-   <input id="h2hPlayerEmail" type="email" autocomplete="email" placeholder="ایمیل حساب">
-   <input id="h2hPlayerPassword" type="password" autocomplete="current-password" placeholder="رمز عبور (حداقل ۶ کاراکتر)">
-   <div class="h2h-actions"><button id="h2hPlayerLogin">ورود بازیکن</button><button class="g" id="h2hPlayerSignup">ساخت حساب</button><button class="g" id="h2hPlayerLogout" hidden>خروج</button></div>
-   <p id="h2hPlayerStatus" class="note">برای پاسخ به چالش و تأیید نتیجه، وارد حساب خودت شو.</p>
-   <div id="h2hClaimBox" hidden><label>نام بازیکن<select id="h2hClaimName"></select></label><button id="h2hClaimSend">درخواست اتصال حساب</button></div>
-   <div id="h2hAdminClaims" hidden></div>
-  </div>
   <div class="h2h-panel"><h3>02 / CHALLENGE CONTROL</h3><p class="note">ایجاد، قبول یا رد دعوت‌ها در پنل مدیریت لیگ انجام می‌شود.</p><div id="h2hAdminCreate" hidden><div class="h2h-form"><label>دعوت‌کننده<select id="h2hChallenger"></select></label><label>حریف<select id="h2hOpponent"></select></label><button id="h2hCreate">ایجاد دعوت‌نامه</button></div></div><div id="h2hAuthNote" class="h2h-empty">برای مدیریت چالش‌ها، مدیر لیگ باید وارد حساب شود.</div><div id="h2hChallenges"></div></div>
   <div class="h2h-panel"><h3>PLAYER ACTIONS / پنل شخصی بازیکن</h3><div id="h2hPlayerActions"><div class="h2h-empty">برای استفاده وارد حساب بازیکن شو.</div></div></div>\n  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
   <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه تنها پس از تأیید مدیر وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
@@ -553,7 +543,7 @@ function renderPlayerProfile(name) {
     '<div class="profile-stat"><b>'+toFa(ga)+'</b><span>گل خورده</span></div>'+
     '<div class="profile-stat"><b>'+toFa(gf-ga)+'</b><span>تفاضل گل</span></div></div>'+
     '<div class="profile-panel"><h3>فرم پنج بازی اخیر</h3><div class="form-strip">'+(form||'<span class="note">هنوز بازی ثبت نشده</span>')+'</div></div>'+
-    '<div class="profile-panel"><h3>افتخارات</h3><div class="profile-honors"><span>🏆 قهرمانی لیگ</span><strong>'+toFa(titles)+'</strong></div><div class="profile-honors"><span>⚽ گل زده در فصل جاری</span><strong>'+toFa(current.filter(m=>m.h===selectedProfile).reduce((n,m)=>n+(Number(m.hg)||0),0)+current.filter(m=>m.a===selectedProfile).reduce((n,m)=>n+(Number(m.ag)||0),0))+'</strong></div><div class="profile-honors"><span>📅 بازی‌های فصل جاری</span><strong>'+toFa(currentPlayed)+'</strong></div></div>';
+    '<div class="profile-panel"><h3>حساب شخصی و تأیید نتایج</h3><p class="note">ساخت حساب و اتصال آن به پروفایل '+esc(selectedProfile)+' برای شرکت در چالش‌ها.</p><input id="h2hPlayerEmail" type="email" autocomplete="email" placeholder="ایمیل حساب"><input id="h2hPlayerPassword" type="password" autocomplete="current-password" placeholder="رمز عبور (حداقل ۶ کاراکتر)"><div class="h2h-actions"><button id="h2hPlayerLogin">ورود</button><button class="g" id="h2hPlayerSignup">ساخت حساب</button><button class="g" id="h2hPlayerLogout" hidden>خروج</button></div><p id="h2hPlayerStatus" class="note">برای فعالیت در چالش‌ها حساب بساز یا وارد شو.</p><div id="h2hClaimBox" hidden><p class="note">درخواست اتصال به پروفایل: <b>'+esc(selectedProfile)+'</b></p><button id="h2hClaimSend">درخواست اتصال به این بازیکن</button></div><div id="h2hAdminClaims" hidden></div></div>'+'<div class="profile-panel"><h3>افتخارات</h3><div class="profile-honors"><span>🏆 قهرمانی لیگ</span><strong>'+toFa(titles)+'</strong></div><div class="profile-honors"><span>⚽ گل زده در فصل جاری</span><strong>'+toFa(current.filter(m=>m.h===selectedProfile).reduce((n,m)=>n+(Number(m.hg)||0),0)+current.filter(m=>m.a===selectedProfile).reduce((n,m)=>n+(Number(m.ag)||0),0))+'</strong></div><div class="profile-honors"><span>📅 بازی‌های فصل جاری</span><strong>'+toFa(currentPlayed)+'</strong></div></div>';
 }
 
 function render() {
@@ -780,9 +770,10 @@ async function h2hRefreshPlayer(session){
  $("h2hPlayerLogout").hidden=!h2hPlayerSession;
  $("h2hPlayerStatus").textContent=!h2hPlayerSession?"برای فعالیت وارد حساب شو.":h2hPlayerName?"حساب متصل به بازیکن "+h2hPlayerName:"حساب ساخته شده؛ نام بازیکنت را برای تأیید مدیر درخواست کن.";
  $("h2hClaimBox").hidden=!h2hPlayerSession||!!h2hPlayerName;
- $("h2hClaimName").innerHTML=data.players.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+ 
  if(isAdmin)await h2hLoadClaims();
  h2hRenderPlayerActions();
+ if(selectedProfile)renderPlayerProfile(selectedProfile);
 }
 async function h2hLoadClaims(){
  const {data,error}=await sb.from("h2h_player_claims").select("*").eq("status","pending").order("created_at");if(error)return;
@@ -804,7 +795,7 @@ $("h2hPlayerLogin").onclick=async()=>{
 $("h2hPlayerLogout").onclick=async()=>{await sb.auth.signOut();await h2hRefreshPlayer(null);};
 $("h2hClaimSend").onclick=async()=>{
  if(!h2hPlayerSession)return;
- const {error}=await sb.from("h2h_player_claims").insert({user_id:h2hPlayerSession.user.id,player_name:$("h2hClaimName").value});
+ const {error}=await sb.from("h2h_player_claims").insert({user_id:h2hPlayerSession.user.id,player_name:selectedProfile});
  $("h2hPlayerStatus").textContent=error?"ارسال درخواست ناموفق: "+error.message:"درخواست ارسال شد؛ منتظر تأیید مدیر بمان.";
 };
 $("h2hAdminClaims").onclick=async e=>{
