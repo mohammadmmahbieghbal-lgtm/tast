@@ -424,6 +424,16 @@ body.admin #admin.admin-dashboard{display:block}
   </div>
   <div class="h2h-metrics"><div class="h2h-metric"><b id="h2hPlayers">۰</b><span>بازیکن</span></div><div class="h2h-metric"><b id="h2hPlayed">۰</b><span>نبرد تأییدشده</span></div><div class="h2h-metric"><b>∞</b><span>رقابت دائمی</span></div></div>
   <div class="h2h-panel"><h3>01 / GLOBAL POWER RANKING</h3><p class="note">امتیازها فقط از مسابقات H2H تأییدشده محاسبه می‌شوند.</p><div class="h2h-table" id="h2hRanking"><div class="h2h-empty">در حال بارگذاری جدول…</div></div></div>
+  <div class="h2h-panel" id="h2hPlayerAccount">
+   <h3>PLAYER IDENTITY / حساب اختصاصی بازیکن</h3>
+   <p class="note">با ایمیل و رمز شخصی وارد شو. اتصال حساب به نام بازیکن پس از تأیید مدیر فعال می‌شود.</p>
+   <input id="h2hPlayerEmail" type="email" autocomplete="email" placeholder="ایمیل حساب">
+   <input id="h2hPlayerPassword" type="password" autocomplete="current-password" placeholder="رمز عبور (حداقل ۶ کاراکتر)">
+   <div class="h2h-actions"><button id="h2hPlayerLogin">ورود بازیکن</button><button class="g" id="h2hPlayerSignup">ساخت حساب</button><button class="g" id="h2hPlayerLogout" hidden>خروج</button></div>
+   <p id="h2hPlayerStatus" class="note">برای پاسخ به چالش و تأیید نتیجه، وارد حساب خودت شو.</p>
+   <div id="h2hClaimBox" hidden><label>نام بازیکن<select id="h2hClaimName"></select></label><button id="h2hClaimSend">درخواست اتصال حساب</button></div>
+   <div id="h2hAdminClaims" hidden></div>
+  </div>
   <div class="h2h-panel"><h3>02 / CHALLENGE CONTROL</h3><p class="note">ایجاد، قبول یا رد دعوت‌ها در پنل مدیریت لیگ انجام می‌شود.</p><div id="h2hAdminCreate" hidden><div class="h2h-form"><label>دعوت‌کننده<select id="h2hChallenger"></select></label><label>حریف<select id="h2hOpponent"></select></label><button id="h2hCreate">ایجاد دعوت‌نامه</button></div></div><div id="h2hAuthNote" class="h2h-empty">برای مدیریت چالش‌ها، مدیر لیگ باید وارد حساب شود.</div><div id="h2hChallenges"></div></div>
   <div class="h2h-panel"><h3>PLAYER ACTIONS / پنل شخصی بازیکن</h3><div id="h2hPlayerActions"><div class="h2h-empty">برای استفاده وارد حساب بازیکن شو.</div></div></div>\n  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
   <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه تنها پس از تأیید مدیر وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
@@ -762,7 +772,48 @@ $("pub").onclick = () => {
 
 
 
-/* --- Head to Head: persistent Supabase-backed competition --- */
+
+let h2hPlayerSession=null,h2hPlayerName=null;
+async function h2hRefreshPlayer(session){
+ h2hPlayerSession=session||null;h2hPlayerName=null;
+ if(h2hPlayerSession){const {data:link}=await sb.from("h2h_player_accounts").select("player_name").eq("user_id",h2hPlayerSession.user.id).maybeSingle();h2hPlayerName=link?.player_name||null;}
+ $("h2hPlayerLogout").hidden=!h2hPlayerSession;
+ $("h2hPlayerStatus").textContent=!h2hPlayerSession?"برای فعالیت وارد حساب شو.":h2hPlayerName?"حساب متصل به بازیکن "+h2hPlayerName:"حساب ساخته شده؛ نام بازیکنت را برای تأیید مدیر درخواست کن.";
+ $("h2hClaimBox").hidden=!h2hPlayerSession||!!h2hPlayerName;
+ $("h2hClaimName").innerHTML=data.players.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+ if(isAdmin)await h2hLoadClaims();
+ h2hRenderPlayerActions();
+}
+async function h2hLoadClaims(){
+ const {data,error}=await sb.from("h2h_player_claims").select("*").eq("status","pending").order("created_at");if(error)return;
+ $("h2hAdminClaims").hidden=!isAdmin;
+ $("h2hAdminClaims").innerHTML=isAdmin?(data||[]).map(c=>'<div class="h2h-match"><b>'+esc(c.player_name)+'</b><p class="note">'+esc(c.user_id)+'</p><button data-claim-approve="'+esc(c.user_id)+'" data-player="'+esc(c.player_name)+'">تأیید اتصال</button><button class="g" data-claim-reject="'+esc(c.user_id)+'">رد</button></div>').join(""):'';
+}
+$("h2hPlayerSignup").onclick=async()=>{
+ const email=$("h2hPlayerEmail").value.trim(),password=$("h2hPlayerPassword").value;
+ if(!email||password.length<6){$("h2hPlayerStatus").textContent="ایمیل و رمز حداقل ۶ کاراکتری وارد کن.";return;}
+ const {data,error}=await sb.auth.signUp({email,password});
+ $("h2hPlayerStatus").textContent=error?"خطا: "+error.message:(data.session?"حساب ساخته شد. درخواست اتصال را ارسال کن.":"حساب ساخته شد؛ ایمیل را تأیید و سپس وارد شو.");
+ if(data.session)await h2hRefreshPlayer(data.session);
+};
+$("h2hPlayerLogin").onclick=async()=>{
+ const {data,error}=await sb.auth.signInWithPassword({email:$("h2hPlayerEmail").value.trim(),password:$("h2hPlayerPassword").value});
+ $("h2hPlayerStatus").textContent=error?"ورود ناموفق: "+error.message:"ورود موفق.";
+ if(data.session)await h2hRefreshPlayer(data.session);
+};
+$("h2hPlayerLogout").onclick=async()=>{await sb.auth.signOut();await h2hRefreshPlayer(null);};
+$("h2hClaimSend").onclick=async()=>{
+ if(!h2hPlayerSession)return;
+ const {error}=await sb.from("h2h_player_claims").insert({user_id:h2hPlayerSession.user.id,player_name:$("h2hClaimName").value});
+ $("h2hPlayerStatus").textContent=error?"ارسال درخواست ناموفق: "+error.message:"درخواست ارسال شد؛ منتظر تأیید مدیر بمان.";
+};
+$("h2hAdminClaims").onclick=async e=>{
+ if(!isAdmin)return;const a=e.target.closest("[data-claim-approve]"),r=e.target.closest("[data-claim-reject]");
+ if(a){const user_id=a.dataset.claimApprove,player_name=a.dataset.player;const {error}=await sb.from("h2h_player_accounts").insert({user_id,player_name});if(error){alert("اتصال انجام نشد: "+error.message);return;}await sb.from("h2h_player_claims").update({status:"approved",reviewed_at:new Date().toISOString()}).eq("user_id",user_id);}
+ else if(r)await sb.from("h2h_player_claims").update({status:"rejected",reviewed_at:new Date().toISOString()}).eq("user_id",r.dataset.claimReject);
+ await h2hLoadClaims();
+};
+\n/* --- Head to Head: persistent Supabase-backed competition --- */
 let h2hRows=[];
 const h2hFa=n=>toFa(Number(n)||0);
 function h2hStats(){
