@@ -334,14 +334,38 @@ body.admin #admin.admin-dashboard{display:block}
 .legends-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.legend-metric{padding:13px 8px;text-align:center;border:1px solid #745b2e;border-radius:14px;background:linear-gradient(145deg,#211b10,#101014)}.legend-metric b{display:block;color:#f1cf78;font-size:1.5rem}.legend-metric span{font-size:.76rem;color:#c5b58e}
 .legends-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.legend-card{padding:15px;border:1px solid #72582b;border-radius:16px;background:linear-gradient(145deg,#211b12,#0d1017 70%);min-width:0}.legend-card:first-child{border-color:#d7ad51;box-shadow:inset 0 0 24px #c89b321c}.legend-rank{color:#d9b45f;font-size:.78rem}.legend-name{font-size:1.18rem;font-weight:800;color:#fff0c6;overflow-wrap:anywhere}.legend-score{font-size:1.65rem;color:#edc66a;font-weight:800}.legend-meta{display:flex;justify-content:space-between;gap:8px;color:#b8aa8b;font-size:.78rem;border-top:1px solid #584626;margin-top:8px;padding-top:8px}.legend-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid #a17b36;border-radius:20px;color:#e8c878;font-size:.72rem}.legends-footnote{font-size:.78rem;color:var(--mute);margin-top:14px}
 @media(max-width:520px){.legends-grid{grid-template-columns:1fr}.legends-crown{font-size:3rem}.legends-summary{gap:5px}.legend-metric span{font-size:.68rem}}
-</style>
+
+/* --- Head to Head Elite Arena --- */
+#headToHead{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(184,243,74,.12),transparent 32rem),linear-gradient(145deg,#101d30,#091321);border:1px solid rgba(184,243,74,.22)}
+#headToHead .h2h-kicker{color:var(--accent);font:800 .7rem Arial;letter-spacing:2px}
+#headToHead .h2h-hero{padding:22px;border:1px solid rgba(255,209,102,.28);border-radius:18px;background:linear-gradient(120deg,#172b3d,#101b2b 65%,#1a3029);text-align:center}
+#headToHead .h2h-crown{font-size:3.4rem;color:var(--gold);filter:drop-shadow(0 0 18px #ffd16655)}
+#headToHead .h2h-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#headToHead .h2h-metric{padding:12px 7px;border:1px solid var(--line);border-radius:12px;background:#142438;text-align:center}
+#headToHead .h2h-metric b{display:block;color:var(--accent);font-size:1.55rem}
+#headToHead .h2h-metric span{color:var(--mute);font-size:.72rem}
+#headToHead .h2h-panel{margin-top:16px;padding:16px;border:1px solid rgba(145,162,189,.17);border-radius:16px;background:rgba(5,13,24,.5)}
+#headToHead .h2h-panel h3{margin:0 0 12px;color:var(--ink)}
+#headToHead .h2h-table{overflow:auto}
+#headToHead .h2h-table table{min-width:620px}
+#headToHead .h2h-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#headToHead .h2h-actions button{font-size:.78rem}
+#headToHead .h2h-match{padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:#122237}
+#headToHead .h2h-score{display:flex;justify-content:center;gap:16px;align-items:center;font-size:1.3rem;font-weight:800;color:var(--accent)}
+#headToHead .h2h-empty{padding:22px;text-align:center;color:var(--mute);border:1px dashed #40536b;border-radius:13px}
+#headToHead .h2h-rule{color:var(--mute);font-size:.83rem}
+#headToHead .h2h-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#headToHead .h2h-form label{font-size:.8rem;color:var(--mute)}
+#headToHead .h2h-form button{grid-column:1/-1}
+@media(max-width:520px){#headToHead{padding:18px 12px}#headToHead .h2h-form{grid-template-columns:1fr}#headToHead .h2h-form button{grid-column:auto}}
+\n</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 13v5M9 18h6M8 21h8"/></symbol></svg>
 <div class="topbar"><a class="brand-mini disp" href="#top">لیگ محله</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button></div>
 <div class="menu-shade" id="menuShade"></div><nav class="site-menu" id="siteMenu" aria-label="منوی اصلی">
 <div class="menu-head"><b class="disp">منوی لیگ</b><button class="menu-close" id="menuClose" aria-label="بستن منو">×</button></div>
-<a href="#table">🏆 جدول لیگ</a><a href="#legends">👑 تالار افسانه‌های محله</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
+<a href="#table">🏆 جدول لیگ</a><a href="#headToHead">⚔️ HEAD TO HEAD</a><a href="#legends">👑 تالار افسانه‌های محله</a><a href="#playerProfile">👤 پروفایل بازیکنان</a><a href="#results">⚽ نتایج مسابقات</a><a href="#calendar">📅 برنامه بازی‌ها</a><a href="#goldenboot">🥇 کفش طلا</a><a href="#honors">👑 افتخارات</a><a href="#history">📜 تاریخچه قهرمانان</a><a href="#stats">📊 آمار دوره</a><a href="#power">🔥 رنکینگ قدرت</a><a href="#records">💎 رکوردهای تاریخی</a><a href="#seasonFinale">🎬 پایان فصل</a><a href="#notifications">🔔 اعلان‌های گوشی</a>
 </nav>
 <div class="wrap" id="top">
  <header>
@@ -389,6 +413,20 @@ body.admin #admin.admin-dashboard{display:block}
   <textarea id="out" hidden readonly aria-label="کد داده"></textarea>
   <div class="notify-admin"><h3>ارسال اعلان همگانی</h3><textarea id="pushMessage" rows="3" maxlength="180" placeholder="متن اعلان برای همه مشترک‌ها"></textarea><button id="previewPush">پیش‌نمایش اعلان</button><div id="pushPreview" hidden><div class="push-preview"><b id="previewTitle">لیگ محله</b><p id="previewBody"></p></div><button id="confirmPush">تأیید و ارسال به همه</button><button class="g" id="cancelPush">انصراف</button></div><p class="note" id="pushAdminStatus"></p></div>
   <p class="note" id="pubNote" hidden>این متن را کامل کپی کن، فایل data.js را در GitHub باز کن، با آیکون مداد همه‌اش را پاک کن، این متن را بچسبان و Commit changes بزن.</p>
+ </section>
+ <section id="headToHead">
+  <div class="h2h-kicker">ELITE COMPETITION • ALL TIME</div>
+  <h2 class="disp">HEAD TO HEAD</h2>
+  <p class="note">نبرد برای پادشاهی؛ یک جدول دائمی، یک تاج و رقابتی بدون ریست.</p>
+  <div class="h2h-hero">
+   <div class="h2h-crown">♛</div><div class="h2h-kicker">KING OF MAHALEH</div>
+   <h2 id="h2hKing">تاج هنوز به کسی نرسیده</h2><p class="note" id="h2hKingNote">با اولین نتیجه رودرروی تأییدشده، پادشاه مشخص می‌شود.</p>
+  </div>
+  <div class="h2h-metrics"><div class="h2h-metric"><b id="h2hPlayers">۰</b><span>بازیکن</span></div><div class="h2h-metric"><b id="h2hPlayed">۰</b><span>نبرد تأییدشده</span></div><div class="h2h-metric"><b>∞</b><span>رقابت دائمی</span></div></div>
+  <div class="h2h-panel"><h3>01 / GLOBAL POWER RANKING</h3><p class="note">امتیازها فقط از مسابقات H2H تأییدشده محاسبه می‌شوند.</p><div class="h2h-table" id="h2hRanking"><div class="h2h-empty">در حال بارگذاری جدول…</div></div></div>
+  <div class="h2h-panel"><h3>02 / CHALLENGE CONTROL</h3><p class="note">ایجاد، قبول یا رد دعوت‌ها در پنل مدیریت لیگ انجام می‌شود.</p><div id="h2hAdminCreate" hidden><div class="h2h-form"><label>دعوت‌کننده<select id="h2hChallenger"></select></label><label>حریف<select id="h2hOpponent"></select></label><button id="h2hCreate">ایجاد دعوت‌نامه</button></div></div><div id="h2hAuthNote" class="h2h-empty">برای مدیریت چالش‌ها، مدیر لیگ باید وارد حساب شود.</div><div id="h2hChallenges"></div></div>
+  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
+  <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه تنها پس از تأیید مدیر وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
  </section>
  <footer id="foot"></footer>
 </div>
@@ -723,7 +761,72 @@ $("pub").onclick = () => {
 };
 
 
-// اعلان‌های Web Push
+
+/* --- Head to Head: persistent Supabase-backed competition --- */
+let h2hRows=[];
+const h2hFa=n=>toFa(Number(n)||0);
+function h2hStats(){
+ const stats=data.players.map(name=>({name,played:0,wins:0,draws:0,losses:0,gf:0,ga:0,points:0}));
+ const byName=new Map(stats.map(x=>[x.name,x]));
+ const confirmed=h2hRows.filter(m=>m.status==="confirmed"&&m.challenger_score!==null&&m.opponent_score!==null);
+ confirmed.forEach(m=>{
+  const a=byName.get(m.challenger),b=byName.get(m.opponent); if(!a||!b)return;
+  const x=Number(m.challenger_score),y=Number(m.opponent_score);
+  a.played++;b.played++;a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;
+  if(x>y){a.wins++;b.losses++;a.points+=3}
+  else if(x<y){b.wins++;a.losses++;b.points+=3}
+  else{a.draws++;b.draws++;a.points++;b.points++}
+ });
+ return stats.sort((a,b)=>b.points-a.points||b.wins-a.wins||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name,"fa"));
+}
+function h2hRender(){
+ if(!$("headToHead"))return;
+ const stats=h2hStats(),played=h2hRows.filter(m=>m.status==="confirmed");
+ $("h2hPlayers").textContent=h2hFa(data.players.length);$("h2hPlayed").textContent=h2hFa(played.length);
+ const king=stats.find(x=>x.played>0);
+ $("h2hKing").textContent=king?king.name:"تاج هنوز به کسی نرسیده";
+ $("h2hKingNote").textContent=king?"پادشاه فعلی بر اساس امتیاز و معیارهای تعیین رتبه":"با اولین نتیجه رودرروی تأییدشده، پادشاه مشخص می‌شود.";
+ $("h2hRanking").innerHTML='<table><thead><tr><th>رتبه</th><th>بازیکن</th><th>امتیاز</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th></tr></thead><tbody>'+stats.map((p,i)=>'<tr><td>'+h2hFa(i+1)+'</td><td>'+esc(p.name)+'</td><td>'+h2hFa(p.points)+'</td><td>'+h2hFa(p.played)+'</td><td>'+h2hFa(p.wins)+'</td><td>'+h2hFa(p.draws)+'</td><td>'+h2hFa(p.losses)+'</td><td>'+h2hFa(p.gf-p.ga)+'</td></tr>').join('')+'</tbody></table>';
+ const pending=h2hRows.filter(m=>m.status!=="confirmed");
+ $("h2hChallenges").innerHTML=pending.length?pending.map(m=>'<div class="h2h-match"><b>'+esc(m.challenger)+' مقابل '+esc(m.opponent)+'</b><p class="note">وضعیت: '+({pending:"در انتظار پاسخ",accepted:"پذیرفته‌شده",rejected:"ردشده",awaiting_confirmation:"در انتظار تأیید نتیجه",cancelled:"لغوشده"}[m.status]||m.status)+'</p>'+(m.challenger_score!==null?'<div class="h2h-score">'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</div>':'')+(isAdmin?'<div class="h2h-actions">'+(m.status==="pending"?'<button data-h2h-action="accepted" data-id="'+m.id+'">قبول</button><button class="g" data-h2h-action="rejected" data-id="'+m.id+'">رد</button>':'')+(m.status==="accepted"?'<button data-h2h-action="score" data-id="'+m.id+'">ثبت نتیجه</button>':'')+(m.status==="awaiting_confirmation"?'<button data-h2h-action="confirm" data-id="'+m.id+'">تأیید نتیجه</button>':'')+'</div>':'')+'</div>').join(''):'<div class="h2h-empty">دعوت فعالی وجود ندارد.</div>';
+ $("h2hHistory").innerHTML=played.length?played.slice(0,30).map(m=>'<div class="h2h-match"><div class="h2h-score"><span>'+esc(m.challenger)+'</span><b>'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</b><span>'+esc(m.opponent)+'</span></div><p class="note">نتیجه تأییدشده • '+new Date(m.confirmed_at||m.created_at).toLocaleDateString("fa-IR")+'</p></div>').join(''):'<div class="h2h-empty">هنوز مسابقه‌ای ثبت و تأیید نشده است.</div>';
+ $("h2hAdminCreate").hidden=!isAdmin;$("h2hAuthNote").hidden=isAdmin;
+ if(isAdmin){const options=data.players.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('');$("h2hChallenger").innerHTML=options;$("h2hOpponent").innerHTML=options;if($("h2hOpponent").options.length>1)$("h2hOpponent").selectedIndex=1;}
+}
+async function h2hLoad(){
+ if(!$("headToHead"))return;
+ const {data:rows,error}=await sb.from("h2h_matches").select("*").order("created_at",{ascending:false});
+ if(error){$("h2hRanking").innerHTML='<div class="h2h-empty">اتصال به جدول H2H برقرار نشد. '+esc(error.message)+'</div>';return;}
+ h2hRows=rows||[];h2hRender();
+}
+if($("headToHead")){
+ $("h2hCreate").onclick=async()=>{
+  if(!isAdmin||!adminSession)return;
+  const challenger=$("h2hChallenger").value,opponent=$("h2hOpponent").value;
+  if(!challenger||!opponent||challenger===opponent)return;
+  const {error}=await sb.from("h2h_matches").insert({challenger,opponent,submitted_by:adminSession.user.id});
+  if(error){alert("ساخت دعوت ناموفق بود: "+error.message);return;}
+  await h2hLoad();
+ };
+ $("h2hChallenges").onclick=async e=>{
+  const b=e.target.closest("[data-h2h-action]");if(!b||!isAdmin)return;
+  const id=b.dataset.id,action=b.dataset.h2hAction,match=h2hRows.find(x=>x.id===id);if(!match)return;
+  let update={};
+  if(action==="accepted")update={status:"accepted"};
+  if(action==="rejected")update={status:"rejected"};
+  if(action==="score"){
+   const a=prompt("گل "+match.challenger+" را وارد کن:");if(a===null)return;
+   const c=prompt("گل "+match.opponent+" را وارد کن:");if(c===null)return;
+   if(!/^\\d+$/.test(a)||!/^\\d+$/.test(c)){alert("نتیجه باید عدد صحیح صفر یا بیشتر باشد.");return;}
+   update={challenger_score:Number(a),opponent_score:Number(c),status:"awaiting_confirmation"};
+  }
+  if(action==="confirm")update={status:"confirmed",confirmed_by:adminSession.user.id,confirmed_at:new Date().toISOString()};
+  const {error}=await sb.from("h2h_matches").update(update).eq("id",id);
+  if(error){alert("به‌روزرسانی انجام نشد: "+error.message);return;}
+  await h2hLoad();
+ };
+}
+\n// اعلان‌های Web Push
 const PUSH_FN = SUPABASE_URL + "/functions/v1/push-notifications";
 const PUSH_VAPID_PUBLIC_KEY = "BPkiPXdg9hELCdp6lvZyXk3lG5Ji5gEoCEPpkg5ph6mYCyOjYsEJL5lUBel0lRAlk1UIpIRd_0CvMFXVtgm2Aog";
 function urlBase64ToUint8Array(base64String) {
@@ -869,7 +972,7 @@ $("logo").onclick = () => {
   if (++taps >= 5) { taps = 0; openAdmin(); }
 };
 if (location.hash === "#admin") openAdmin();
-initializeCloud();
+initializeCloud().then(h2hLoad);
 
 
 $("tbl").addEventListener("click", e => {
