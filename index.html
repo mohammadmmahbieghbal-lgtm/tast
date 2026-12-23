@@ -425,7 +425,7 @@ body.admin #admin.admin-dashboard{display:block}
   <div class="h2h-metrics"><div class="h2h-metric"><b id="h2hPlayers">۰</b><span>بازیکن</span></div><div class="h2h-metric"><b id="h2hPlayed">۰</b><span>نبرد تأییدشده</span></div><div class="h2h-metric"><b>∞</b><span>رقابت دائمی</span></div></div>
   <div class="h2h-panel"><h3>01 / GLOBAL POWER RANKING</h3><p class="note">امتیازها فقط از مسابقات H2H تأییدشده محاسبه می‌شوند.</p><div class="h2h-table" id="h2hRanking"><div class="h2h-empty">در حال بارگذاری جدول…</div></div></div>
   <div class="h2h-panel"><h3>02 / CHALLENGE CONTROL</h3><p class="note">ایجاد، قبول یا رد دعوت‌ها در پنل مدیریت لیگ انجام می‌شود.</p><div id="h2hAdminCreate" hidden><div class="h2h-form"><label>دعوت‌کننده<select id="h2hChallenger"></select></label><label>حریف<select id="h2hOpponent"></select></label><button id="h2hCreate">ایجاد دعوت‌نامه</button></div></div><div id="h2hAuthNote" class="h2h-empty">برای مدیریت چالش‌ها، مدیر لیگ باید وارد حساب شود.</div><div id="h2hChallenges"></div></div>
-  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
+  <div class="h2h-panel"><h3>PLAYER ACTIONS / پنل شخصی بازیکن</h3><div id="h2hPlayerActions"><div class="h2h-empty">برای استفاده وارد حساب بازیکن شو.</div></div></div>\n  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
   <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه تنها پس از تأیید مدیر وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
  </section>
  <footer id="foot"></footer>
@@ -793,11 +793,24 @@ function h2hRender(){
  $("h2hAdminCreate").hidden=!isAdmin;$("h2hAuthNote").hidden=isAdmin;
  if(isAdmin){const options=data.players.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('');$("h2hChallenger").innerHTML=options;$("h2hOpponent").innerHTML=options;if($("h2hOpponent").options.length>1)$("h2hOpponent").selectedIndex=1;}
 }
+
+function h2hRenderPlayerActions(){
+ const host=$("h2hPlayerActions"); if(!host)return;
+ if(!h2hPlayerSession||!h2hPlayerName){host.innerHTML='<div class="h2h-empty">برای پاسخ به دعوت و تأیید مستقل، ابتدا حساب بازیکنت را به نام لیگ متصل کن.</div>';return;}
+ const relevant=h2hRows.filter(m=>m.challenger===h2hPlayerName||m.opponent===h2hPlayerName).filter(m=>m.status!=="confirmed"&&m.status!=="rejected"&&m.status!=="cancelled");
+ host.innerHTML=relevant.length?relevant.map(m=>{
+  let actions="";
+  if(m.status==="pending"&&m.opponent===h2hPlayerName) actions+='<button data-h2h-action="player-accept" data-id="'+m.id+'">قبول چالش</button><button class="g" data-h2h-action="player-reject" data-id="'+m.id+'">رد چالش</button>';
+  if(m.status==="accepted") actions+='<button data-h2h-action="player-score" data-id="'+m.id+'">ثبت نتیجه مسابقه</button>';
+  if(m.status==="awaiting_confirmation"&&m.result_submitted_by!==h2hPlayerSession.user.id) actions+='<button data-h2h-action="player-confirm" data-id="'+m.id+'">تأیید مستقل نتیجه</button>';
+  return '<div class="h2h-match"><b>'+esc(m.challenger)+' مقابل '+esc(m.opponent)+'</b><p class="note">وضعیت: '+esc(m.status)+'</p>'+(m.challenger_score!==null?'<div class="h2h-score">'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</div>':'')+'<div class="h2h-actions">'+(actions||'<span class="note">در انتظار اقدام بازیکن مقابل</span>')+'</div></div>';
+ }).join(""):'<div class="h2h-empty">در حال حاضر چالش فعالی برای حساب تو وجود ندارد.</div>';
+}
 async function h2hLoad(){
  if(!$("headToHead"))return;
  const {data:rows,error}=await sb.from("h2h_matches").select("*").order("created_at",{ascending:false});
  if(error){$("h2hRanking").innerHTML='<div class="h2h-empty">اتصال به جدول H2H برقرار نشد. '+esc(error.message)+'</div>';return;}
- h2hRows=rows||[];h2hRender();
+ h2hRows=rows||[];h2hRender();h2hRenderPlayerActions();
 }
 if($("headToHead")){
  $("h2hCreate").onclick=async()=>{
