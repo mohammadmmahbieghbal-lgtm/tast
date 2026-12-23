@@ -16,6 +16,8 @@ alter table public.h2h_player_accounts enable row level security;
 revoke all on public.h2h_player_claims,public.h2h_player_accounts from anon,authenticated;
 grant select,insert on public.h2h_player_claims to authenticated;
 grant select on public.h2h_player_accounts to authenticated;
+grant select,insert,update,delete on public.h2h_player_claims to authenticated;
+grant select,insert,update,delete on public.h2h_player_accounts to authenticated;
 grant select on public.h2h_player_claims to anon;
 create policy "players read own claims" on public.h2h_player_claims for select to authenticated using(user_id=(select auth.uid()));
 create policy "players submit own claim" on public.h2h_player_claims for insert to authenticated with check(user_id=(select auth.uid()) and status='pending');
