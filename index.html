@@ -809,18 +809,18 @@ if($("headToHead")){
   await h2hLoad();
  };
  $("h2hChallenges").onclick=async e=>{
-  const b=e.target.closest("[data-h2h-action]");if(!b||!isAdmin)return;
-  const id=b.dataset.id,action=b.dataset.h2hAction,match=h2hRows.find(x=>x.id===id);if(!match)return;
+  const b=e.target.closest("[data-h2h-action]");if(!b)return;
+  const id=b.dataset.id,action=b.dataset.h2hAction,match=h2hRows.find(x=>x.id===id);if(!match)return; const playerActions=["player-accept","player-reject","player-score","player-confirm"].includes(action); if(playerActions&&!h2hPlayerSession)return; if(!playerActions&&!isAdmin)return;
   let update={};
-  if(action==="accepted")update={status:"accepted"};
-  if(action==="rejected")update={status:"rejected"};
-  if(action==="score"){
+  if(action==="accepted"||action==="player-accept")update={status:"accepted"};
+  if(action==="rejected"||action==="player-reject")update={status:"rejected"};
+  if(action==="score"||action==="player-score"){
    const a=prompt("گل "+match.challenger+" را وارد کن:");if(a===null)return;
    const c=prompt("گل "+match.opponent+" را وارد کن:");if(c===null)return;
    if(!/^\\d+$/.test(a)||!/^\\d+$/.test(c)){alert("نتیجه باید عدد صحیح صفر یا بیشتر باشد.");return;}
-   update={challenger_score:Number(a),opponent_score:Number(c),status:"awaiting_confirmation"};
+   update={challenger_score:Number(a),opponent_score:Number(c),status:"awaiting_confirmation",result_submitted_by:(playerActions?h2hPlayerSession:adminSession).user.id};
   }
-  if(action==="confirm")update={status:"confirmed",confirmed_by:adminSession.user.id,confirmed_at:new Date().toISOString()};
+  if(action==="confirm"||action==="player-confirm")update={status:"confirmed",confirmed_by:(playerActions?h2hPlayerSession:adminSession).user.id,confirmed_at:new Date().toISOString()};
   const {error}=await sb.from("h2h_matches").update(update).eq("id",id);
   if(error){alert("به‌روزرسانی انجام نشد: "+error.message);return;}
   await h2hLoad();
@@ -957,7 +957,7 @@ async function initializeCloud() {
   render();
 }
 sb.auth.onAuthStateChange((_event, session) => {
-  setTimeout(() => refreshAdmin(session), 0);
+  setTimeout(() => { refreshAdmin(session); h2hRefreshPlayer(session); }, 0);
 });
 
 // پنج بار زدن پشت‌سرهم روی عنوان پنل را باز می‌کند
