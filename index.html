@@ -908,7 +908,7 @@ function h2hRenderPlayerActions(){
   if(m.status==="accepted") actions+='<button data-h2h-action="player-score" data-id="'+m.id+'">ثبت نتیجه مسابقه</button>';
   if(m.status==="awaiting_confirmation"&&m.result_submitted_by!==h2hPlayerSession.user.id) actions+='<button data-h2h-action="player-confirm" data-id="'+m.id+'">تأیید مستقل نتیجه</button>';
   return '<div class="h2h-match"><b>'+esc(m.challenger)+' مقابل '+esc(m.opponent)+'</b><p class="note">وضعیت: '+esc(m.status)+'</p>'+(m.challenger_score!==null?'<div class="h2h-score">'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</div>':'')+'<div class="h2h-actions">'+(actions||'<span class="note">در انتظار اقدام بازیکن مقابل</span>')+'</div></div>';
- }).join(""):'<div class="h2h-empty">در حال حاضر چالش فعالی برای حساب تو وجود ندارد.</div>';
+ }).join(""):'<div class="h2h-empty">در حال حاضر چالش فعالی برای حساب تو وجود ندارد.</div>');
 }
 async function h2hLoad(){
  if(!$("headToHead"))return;
