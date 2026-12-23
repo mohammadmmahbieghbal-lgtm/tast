@@ -486,7 +486,7 @@ body.admin #admin.admin-dashboard{display:block}
   <div class="h2h-panel"><h3>01 / GLOBAL POWER RANKING</h3><p class="note">امتیازها فقط از مسابقات H2H تأییدشده محاسبه می‌شوند.</p><div class="h2h-table" id="h2hRanking"><div class="h2h-empty">در حال بارگذاری جدول…</div></div></div>
   <div class="h2h-panel"><h3>02 / CHALLENGE CONTROL</h3><p class="note">ایجاد، قبول یا رد دعوت‌ها در پنل مدیریت لیگ انجام می‌شود.</p><div id="h2hAdminCreate" hidden><div class="h2h-form"><label>دعوت‌کننده<select id="h2hChallenger"></select></label><label>حریف<select id="h2hOpponent"></select></label><button id="h2hCreate">ایجاد دعوت‌نامه</button></div></div><div id="h2hAuthNote" class="h2h-empty">برای مدیریت چالش‌ها، مدیر لیگ باید وارد حساب شود.</div><div id="h2hChallenges"></div></div>
   <div class="h2h-panel"><h3>PLAYER ACTIONS / پنل شخصی بازیکن</h3><div id="h2hPlayerActions"><div class="h2h-empty">برای استفاده وارد حساب بازیکن شو.</div></div></div>\n  <div class="h2h-panel"><h3>03 / MATCH HISTORY</h3><div id="h2hHistory"><div class="h2h-empty">هنوز مسابقه‌ای ثبت نشده است.</div></div></div>
-  <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه تنها پس از تأیید مدیر وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
+  <div class="h2h-panel"><h3>04 / THE RULEBOOK</h3><div class="h2h-rule"><p>🏆 برد: <b>۳ امتیاز</b> • 🤝 مساوی: <b>۱ امتیاز برای هر نفر</b> • شکست: <b>۰ امتیاز</b></p><p>ترتیب رتبه‌بندی: امتیاز، تعداد برد، تفاضل گل، گل زده. در برابری کامل، رتبه مشترک ثبت می‌شود.</p><p>نتیجه پس از ثبت توسط یکی از بازیکنان و تأیید مستقل حریف وارد جدول می‌شود. هر مسابقه فقط یک بار امتیاز می‌گیرد.</p></div></div>
  </section>
  <footer id="foot"></footer>
 </div>
@@ -880,7 +880,7 @@ function h2hStats(){
   else if(x<y){b.wins++;a.losses++;b.points+=3}
   else{a.draws++;b.draws++;a.points++;b.points++}
  });
- return stats.sort((a,b)=>b.points-a.points||b.wins-a.wins||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name,"fa"));
+ const sorted=stats.sort((a,b)=>b.points-a.points||b.wins-a.wins||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name,"fa"));let rank=0,last="";sorted.forEach((p,i)=>{const key=[p.points,p.wins,p.gf-p.ga,p.gf].join("|");if(key!==last)rank=i+1;p.rank=rank;last=key;});return sorted;
 }
 function h2hRender(){
  if(!$("headToHead"))return;
@@ -890,7 +890,7 @@ function h2hRender(){
  $("h2hKing").textContent=king?king.name:"تاج هنوز به کسی نرسیده";
  $("h2hKingNote").textContent=king?"پادشاه فعلی بر اساس امتیاز و معیارهای تعیین رتبه":"با اولین نتیجه رودرروی تأییدشده، پادشاه مشخص می‌شود.";
  $("h2hRanking").innerHTML='<table><thead><tr><th>رتبه</th><th>بازیکن</th><th>امتیاز</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th></tr></thead><tbody>'+stats.map((p,i)=>'<tr><td>'+h2hFa(i+1)+'</td><td>'+esc(p.name)+'</td><td>'+h2hFa(p.points)+'</td><td>'+h2hFa(p.played)+'</td><td>'+h2hFa(p.wins)+'</td><td>'+h2hFa(p.draws)+'</td><td>'+h2hFa(p.losses)+'</td><td>'+h2hFa(p.gf-p.ga)+'</td></tr>').join('')+'</tbody></table>';
- const pending=h2hRows.filter(m=>m.status!=="confirmed");
+ const pending=h2hRows.filter(m=>["pending","accepted","awaiting_confirmation"].includes(m.status));
  $("h2hChallenges").innerHTML=pending.length?pending.map(m=>'<div class="h2h-match"><b>'+esc(m.challenger)+' مقابل '+esc(m.opponent)+'</b><p class="note">وضعیت: '+({pending:"در انتظار پاسخ",accepted:"پذیرفته‌شده",rejected:"ردشده",awaiting_confirmation:"در انتظار تأیید نتیجه",cancelled:"لغوشده"}[m.status]||m.status)+'</p>'+(m.challenger_score!==null?'<div class="h2h-score">'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</div>':'')+(isAdmin?'<div class="h2h-actions">'+(m.status==="pending"?'<button data-h2h-action="accepted" data-id="'+m.id+'">قبول</button><button class="g" data-h2h-action="rejected" data-id="'+m.id+'">رد</button>':'')+(m.status==="accepted"?'<button data-h2h-action="score" data-id="'+m.id+'">ثبت نتیجه</button>':'')+(m.status==="awaiting_confirmation"?'<button data-h2h-action="confirm" data-id="'+m.id+'">تأیید نتیجه</button>':'')+'</div>':'')+'</div>').join(''):'<div class="h2h-empty">دعوت فعالی وجود ندارد.</div>';
  $("h2hHistory").innerHTML=played.length?played.slice(0,30).map(m=>'<div class="h2h-match"><div class="h2h-score"><span>'+esc(m.challenger)+'</span><b>'+h2hFa(m.challenger_score)+' : '+h2hFa(m.opponent_score)+'</b><span>'+esc(m.opponent)+'</span></div><p class="note">نتیجه تأییدشده • '+new Date(m.confirmed_at||m.created_at).toLocaleDateString("fa-IR")+'</p></div>').join(''):'<div class="h2h-empty">هنوز مسابقه‌ای ثبت و تأیید نشده است.</div>';
  $("h2hAdminCreate").hidden=!isAdmin;$("h2hAuthNote").hidden=isAdmin;
