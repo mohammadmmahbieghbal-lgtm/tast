@@ -1019,6 +1019,7 @@ async function initializeCloud() {
   }
   const { data: sessionData } = await sb.auth.getSession();
   await refreshAdmin(sessionData.session);
+  await h2hRefreshPlayer(sessionData.session);
   render();
 }
 sb.auth.onAuthStateChange((_event, session) => {
