@@ -901,7 +901,8 @@ function h2hRenderPlayerActions(){
  const host=$("h2hPlayerActions"); if(!host)return;
  if(!h2hPlayerSession||!h2hPlayerName){host.innerHTML='<div class="h2h-empty">برای پاسخ به دعوت و تأیید مستقل، ابتدا حساب بازیکنت را به نام لیگ متصل کن.</div>';return;}
  const relevant=h2hRows.filter(m=>m.challenger===h2hPlayerName||m.opponent===h2hPlayerName).filter(m=>m.status!=="confirmed"&&m.status!=="rejected"&&m.status!=="cancelled");
- host.innerHTML=relevant.length?relevant.map(m=>{
+ const opponents=data.players.filter(p=>p!==h2hPlayerName);
+ host.innerHTML="<div class=\"h2h-match\"><b>دعوت بازیکن به مسابقه</b><div class=\"h2h-form\"><label>انتخاب حریف<select id=\"h2hPlayerOpponent\">"+opponents.map(p=>"<option value=\""+esc(p)+"\">"+esc(p)+"</option>").join("")+"</select></label><button data-h2h-action=\"player-challenge\">ارسال دعوت</button></div></div>"+(relevant.length?relevant.map(m=>{
   let actions="";
   if(m.status==="pending"&&m.opponent===h2hPlayerName) actions+='<button data-h2h-action="player-accept" data-id="'+m.id+'">قبول چالش</button><button class="g" data-h2h-action="player-reject" data-id="'+m.id+'">رد چالش</button>';
   if(m.status==="accepted") actions+='<button data-h2h-action="player-score" data-id="'+m.id+'">ثبت نتیجه مسابقه</button>';
@@ -926,6 +927,7 @@ if($("headToHead")){
  };
  $("h2hChallenges").onclick=async e=>{
   const b=e.target.closest("[data-h2h-action]");if(!b)return;
+  if(b.dataset.h2hAction==="player-challenge"){if(!h2hPlayerSession||!h2hPlayerName)return;const opponent=$("h2hPlayerOpponent")?.value;if(!opponent||opponent===h2hPlayerName)return;b.disabled=true;const {error}=await sb.from("h2h_matches").insert({challenger:h2hPlayerName,opponent,submitted_by:h2hPlayerSession.user.id});if(error){alert("ارسال دعوت ناموفق بود: "+error.message);b.disabled=false;return;}await h2hLoad();return;}
   const id=b.dataset.id,action=b.dataset.h2hAction,match=h2hRows.find(x=>x.id===id);if(!match)return; const playerActions=["player-accept","player-reject","player-score","player-confirm"].includes(action); if(playerActions&&!h2hPlayerSession)return; if(!playerActions&&!isAdmin)return;
   let update={};
   if(action==="accepted"||action==="player-accept")update={status:"accepted"};
