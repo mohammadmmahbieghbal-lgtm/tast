@@ -919,6 +919,7 @@ async function refreshAdmin(session) {
     ? "بازدیدکننده: اطلاعات از فضای ابری خوانده می‌شود؛ برای ویرایش وارد حساب مدیر شو."
     : isAdmin ? "ورود مدیر موفق بود؛ امکان ذخیره تغییرات در فضای ابری فعال است."
     : "این حساب در فهرست مدیران نیست؛ امکان ذخیره ابری ندارد.";
+  h2hRender();
 }
 $("adminLogin").onclick = async () => {
   const email = $("adminEmail").value.trim(), password = $("adminPassword").value;
