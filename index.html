@@ -813,7 +813,8 @@ $("h2hAdminClaims").onclick=async e=>{
  else if(r)await sb.from("h2h_player_claims").update({status:"rejected",reviewed_at:new Date().toISOString()}).eq("user_id",r.dataset.claimReject);
  await h2hLoadClaims();
 };
-\n/* --- Head to Head: persistent Supabase-backed competition --- */
+
+/* --- Head to Head: persistent Supabase-backed competition --- */
 let h2hRows=[];
 const h2hFa=n=>toFa(Number(n)||0);
 function h2hStats(){
@@ -891,7 +892,8 @@ if($("headToHead")){
  };
  $("h2hPlayerActions").onclick=$("h2hChallenges").onclick;
 }
-\n// اعلان‌های Web Push
+
+// اعلان‌های Web Push
 const PUSH_FN = SUPABASE_URL + "/functions/v1/push-notifications";
 const PUSH_VAPID_PUBLIC_KEY = "BPkiPXdg9hELCdp6lvZyXk3lG5Ji5gEoCEPpkg5ph6mYCyOjYsEJL5lUBel0lRAlk1UIpIRd_0CvMFXVtgm2Aog";
 function urlBase64ToUint8Array(base64String) {
