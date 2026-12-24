@@ -297,6 +297,15 @@ body.admin #admin.admin-dashboard{display:block}
  .admin-dashboard #out,.admin-dashboard #pubNote{margin-inline:12px;width:calc(100% - 24px)}
 }
 
+/* Private admin route: no admin entry point in the public interface. */
+body.admin .topbar,body.admin .wrap>header,body.admin .wrap>section:not(#admin),body.admin .wrap>footer{display:none!important}
+body.admin .wrap{max-width:760px;padding-top:24px}
+body.admin #admin{display:block!important;margin-top:0}
+body.admin:not(.admin-verified) #admin>:not(.admin-hero):not(#cloudStatus):not(#authBox){display:none!important}
+body.admin #authBox{display:flex;flex-wrap:wrap}
+body.admin #authBox input{min-width:0;width:100%}
+body.admin.admin-verified #authBox{align-items:center}
+
 /* --- پروفایل اختصاصی بازیکنان؛ هماهنگ با تم استادیوم شبانه --- */
 #playerProfile .profile-picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 #playerProfile .profile-picker button{background:#142438;color:var(--ink);border:1px solid var(--line);box-shadow:none}
@@ -1039,14 +1048,15 @@ async function refreshAdmin(session) {
       .select("user_id").eq("user_id", adminSession.user.id).maybeSingle();
     isAdmin = !!row && !error;
   }
+  document.body.classList.toggle("admin-verified", isAdmin);
   $("adminLogout").hidden = !adminSession;
-  $("adminLogin").hidden = !!adminSession;
-  $("adminEmail").hidden = !!adminSession;
-  $("adminPassword").hidden = !!adminSession;
+  $("adminLogin").hidden = isAdmin;
+  $("adminEmail").hidden = isAdmin;
+  $("adminPassword").hidden = isAdmin;
   $("cloudStatus").textContent = !adminSession
-    ? "بازدیدکننده: اطلاعات از فضای ابری خوانده می‌شود؛ برای ویرایش وارد حساب مدیر شو."
-    : isAdmin ? "ورود مدیر موفق بود؛ امکان ذخیره تغییرات در فضای ابری فعال است."
-    : "این حساب در فهرست مدیران نیست؛ امکان ذخیره ابری ندارد.";
+    ? "برای ورود، ایمیل و رمز عبور حساب مدیر را وارد کن."
+    : isAdmin ? "ورود مدیر موفق بود؛ دسترسی مدیریت فعال است."
+    : "این حساب مجوز مدیریت ندارد. خارج شو و با حساب مدیر وارد شو.";
   h2hRender();
 }
 $("adminLogin").onclick = async () => {
@@ -1089,19 +1099,13 @@ sb.auth.onAuthStateChange((_event, session) => {
   setTimeout(() => { refreshAdmin(session); h2hRefreshPlayer(session); }, 0);
 });
 
-// پنج بار زدن پشت‌سرهم روی عنوان پنل را باز می‌کند
-let taps = 0, tapTimer;
+// پنل مدیریت فقط از مسیر اختصاصی /admin باز می‌شود؛ هیچ لینک عمومی ندارد.
 function openAdmin() {
   document.body.classList.add("admin");
   $("admin").hidden = false;
-  $("admin").scrollIntoView();
+  $("admin").scrollIntoView({behavior:"instant",block:"start"});
 }
-$("logo").onclick = () => {
-  clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => taps = 0, 2000);
-  if (++taps >= 5) { taps = 0; openAdmin(); }
-};
-if (location.hash === "#admin") openAdmin();
+if (location.pathname.replace(/\\/+$/, "") === "/admin") openAdmin();
 initializeCloud().then(h2hLoad);
 
 
