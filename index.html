@@ -409,6 +409,9 @@ body.admin #admin.admin-dashboard{display:block}
 .menu-notifications b{font-size:.78rem}
 .menu-notifications span{margin-inline-start:auto;color:var(--accent)}
 .site-menu a:hover{transform:translateY(-1px)}
+/* Keep menu cards at their natural height; let the drawer itself scroll. */
+.site-menu>*{flex-shrink:0}
+.menu-feature>*{flex-shrink:0}
 @media(max-width:380px){.site-menu{padding-inline:13px}.menu-versus{font-size:.64rem}.menu-list a{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){.site-menu a,.menu-grid a{transition:none}}
 
