@@ -1105,7 +1105,7 @@ function openAdmin() {
   $("admin").hidden = false;
   $("admin").scrollIntoView({behavior:"instant",block:"start"});
 }
-if (location.pathname.replace(/\/+$/, "") === "/admin") openAdmin();
+if (location.pathname.replace(/\\/+$/, "").toLowerCase().endsWith("/admin")) openAdmin();
 initializeCloud().then(h2hLoad);
 
 
