@@ -297,6 +297,16 @@ body.admin #admin.admin-dashboard{display:block}
  .admin-dashboard #out,.admin-dashboard #pubNote{margin-inline:12px;width:calc(100% - 24px)}
 }
 
+/* مدیریت و حذف امن نتایج ثبت‌شده */
+.admin-results{margin:18px 20px 20px;padding:16px;border:1px solid #554528;border-radius:14px;background:#101114}
+.admin-results h3{margin:0 0 6px;color:#e2c47f}
+.admin-results-list{display:grid;gap:8px}
+.admin-result-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #39332a;border-radius:11px;background:#17181b}
+.admin-result-score{font-weight:800;color:#f3d68e;white-space:nowrap}
+.admin-result-row button{flex:0 0 auto;background:#381c1c;color:#ffd0c5;border:1px solid #854b43;box-shadow:none}
+.admin-results .note{margin:0 0 12px}
+@media(max-width:520px){.admin-results{margin-inline:12px;padding:12px}.admin-result-row{align-items:flex-start;flex-direction:column}}
+
 /* Private admin route: no admin entry point in the public interface. */
 body.admin .topbar,body.admin .wrap>header,body.admin .wrap>section:not(#admin),body.admin .wrap>footer{display:none!important}
 body.admin .wrap{max-width:760px;padding-top:24px}
@@ -502,6 +512,7 @@ body.admin #admin #draftNote{margin-inline:22px}
   <p class="note" id="draftNote"></p>
   <div class="mf"><label for="home">میزبان</label><label for="hg">گل میزبان</label><select id="home"></select><input id="hg" type="number" min="0" inputmode="numeric" placeholder="۰"><label for="away">مهمان</label><label for="ag">گل مهمان</label><select id="away"></select><input id="ag" type="number" min="0" inputmode="numeric" placeholder="۰"></div>
   <div class="f"><button id="addM">ثبت نتیجه</button><button class="g" id="endS">پایان دوره و ثبت قهرمان</button></div>
+  <div class="admin-results"><h3>مدیریت نتایج ثبت‌شده</h3><p class="note">حذف نتیجه، جدول و آمار دوره جاری را دوباره محاسبه می‌کند. این کار برگشت‌پذیر نیست.</p><div id="adminResultsList" class="admin-results-list"></div></div>
   <h3>برنامه‌ریزی مسابقه</h3><div class="f"><select id="fixtureHome"></select><select id="fixtureAway"></select><button id="addFixture">ثبت بازی آینده</button></div><div class="f"><button id="makeSchedule">ساخت برنامه کامل رفت‌وبرگشت</button></div><p class="note">با این گزینه همه بازیکنان با یکدیگر بازی می‌کنند و هر مسابقه یک بار رفت و یک بار برگشت دارد.</p>
   <div class="f"><input id="pname" placeholder="اسم بازیکن جدید"><button id="addP">اضافه کردن بازیکن</button></div>
   <div class="f" id="plist"></div>
@@ -664,6 +675,7 @@ function render() {
     `<tr><td>${toFa(i + 1)}</td><td><button class="player-link" data-open-profile="${esc(p.name)}">${esc(p.name)}</button></td><td>${toFa(p.p)}</td><td>${toFa(p.w)}</td><td>${toFa(p.d)}</td><td>${toFa(p.l)}</td><td>${signed(p.gf - p.ga)}</td><td class="disp">${toFa(p.pts)}</td></tr>`).join("");
 
   $("res").innerHTML = ms.map((m, i) => `<li><div class="sc"><b>${esc(m.h)}</b><b class="disp g">${toFa(m.hg)} − ${toFa(m.ag)}</b><b>${esc(m.a)}</b></div><span class="ad ctl"><button class="g" data-del="${i}" aria-label="حذف نتیجه">×</button></span></li>`).reverse().join("") || "<li>هنوز بازی‌ای ثبت نشده</li>";
+  $("adminResultsList").innerHTML = ms.length ? ms.map((m,i) => '<div class="admin-result-row"><span>'+esc(m.h)+' <b class="admin-result-score">'+toFa(m.hg)+' − '+toFa(m.ag)+'</b> '+esc(m.a)+'</span><button type="button" data-admin-del-match="'+i+'">حذف نتیجه</button></div>').reverse().join("") : '<p class="note">در دوره جاری هنوز نتیجه‌ای ثبت نشده است.</p>';
 
   // افتخارات: تعداد قهرمانی همه‌ی دوره‌ها
   const most = titles.length ? titles[0].titles : 0;
@@ -826,6 +838,17 @@ $("plist").onclick = e => {
   data.current.matches = data.current.matches.filter(m => m.h !== name && m.a !== name);
   data.seasons = data.seasons.filter(s => s.w !== name);
   saveDraft();
+};
+$("adminResultsList").onclick = async e => {
+  const btn=e.target.closest("[data-admin-del-match]");
+  if(!btn || !isAdmin || !adminSession) return;
+  const index=Number(btn.dataset.adminDelMatch);
+  const match=data.current.matches[index];
+  if(!match) return;
+  const score=match.h+" "+match.hg+" - "+match.ag+" "+match.a;
+  if(!confirm("نتیجه «"+score+"» از "+data.current.t+" حذف شود؟\\nاین کار جدول و آمار را به‌روزرسانی می‌کند و قابل بازگشت نیست.")) return;
+  data.current.matches.splice(index,1);
+  await saveDraft();
 };
 $("res").onclick = e => {
   const i = e.target.dataset.del;
